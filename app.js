@@ -46,7 +46,7 @@ renderProducts();renderBag();
  gsap.registerPlugin(ScrollTrigger);
  gsap.from(".hero-copy > *",{y:45,opacity:0,duration:1.05,stagger:.14,ease:"power4.out",delay:.18});
  gsap.from(".hero-visual",{scale:.94,opacity:0,duration:1.4,ease:"power3.out",delay:.25});
- gsap.utils.toArray(".intro > *, .section-heading, .collection-card, .product-card, .campaign-content > *, .value, .newsletter > *, .footer-top > *").forEach(el=>gsap.from(el,{y:38,opacity:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
+ gsap.utils.toArray(".intro > *, .section-heading, .collection-orbit, .product-card, .campaign-content > *, .value, .newsletter > *, .footer-top > *").forEach(el=>gsap.from(el,{y:38,opacity:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
  gsap.to(".campaign-image img",{yPercent:-8,ease:"none",scrollTrigger:{trigger:".campaign",start:"top bottom",end:"bottom top",scrub:1}});
  gsap.to(".hero-image",{scale:1.08,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
  const grid=document.querySelector("#product-grid");
