@@ -268,3 +268,6 @@ body.mea-editorial{background:var(--mea-white);color:var(--mea-black);font-famil
  .mea-header.is-scrolled .desktop-nav,.mea-header.is-scrolled .desktop-nav a,.mea-header.is-scrolled .icon-btn,.mea-header.is-scrolled .menu-toggle,.mea-header.is-scrolled .mea-wordmark{color:#000}
  .mea-hero{margin-top:27px;height:calc(100svh - 27px)}
 }
+
+.mea-hero{margin-top:0;height:min(calc(100svh - 27px),940px)}
+@media(max-width:700px){.mea-hero{margin-top:0;height:calc(100svh - 27px)}}
