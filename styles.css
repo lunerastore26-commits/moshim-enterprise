@@ -251,3 +251,20 @@ body.mea-editorial{background:var(--mea-white);color:var(--mea-black);font-famil
  .footer-bottom{flex-wrap:wrap;justify-content:flex-start;gap:15px 22px;font-size:6px}
 }
 @media(prefers-reduced-motion:reduce){.hero-panel img{animation:none}.mea-editorial *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Transparent hero navigation that resolves to a clean white sticky bar */
+.mea-editorial .site-header.mea-header{top:27px;background:transparent;color:#fff;border-color:#ffffff40;backdrop-filter:none;transition:background .35s,color .35s,top .35s,border-color .35s}
+.mea-header .desktop-nav,.mea-header .desktop-nav a,.mea-header .header-text-link,.mea-header .icon-btn,.mea-header .menu-toggle,.mea-header .currency-select{color:#fff}
+.mea-wordmark{color:#fff}
+.mea-header .icon-btn span{color:#fff}
+.mea-editorial .site-header.mea-header.is-scrolled{top:0;background:#fffffff2;color:#000;border-color:#00000012;backdrop-filter:blur(12px)}
+.mea-header.is-scrolled .desktop-nav,.mea-header.is-scrolled .desktop-nav a,.mea-header.is-scrolled .header-text-link,.mea-header.is-scrolled .icon-btn,.mea-header.is-scrolled .menu-toggle,.mea-header.is-scrolled .currency-select,.mea-header.is-scrolled .icon-btn span,.mea-header.is-scrolled .mea-wordmark{color:#000}
+.mea-hero{margin-top:27px}
+.hero-panel img{transition:opacity .8s ease,transform 18s ease-in-out}
+@media(max-width:700px){
+ .mea-editorial .site-header.mea-header{top:27px}
+ .mea-editorial .site-header.mea-header.is-scrolled{top:0}
+ .mea-header .desktop-nav,.mea-header .desktop-nav a,.mea-header .icon-btn,.mea-header .menu-toggle,.mea-wordmark{color:#fff}
+ .mea-header.is-scrolled .desktop-nav,.mea-header.is-scrolled .desktop-nav a,.mea-header.is-scrolled .icon-btn,.mea-header.is-scrolled .menu-toggle,.mea-header.is-scrolled .mea-wordmark{color:#000}
+ .mea-hero{margin-top:27px;height:calc(100svh - 27px)}
+}
