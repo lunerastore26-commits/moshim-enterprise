@@ -285,3 +285,63 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 .collection-note h2{font:500 clamp(34px,5vw,62px)/1.08 var(--mea-sans);letter-spacing:-.06em;margin:0 auto 28px}
 .collection-note h2 em{font:italic 400 1em var(--mea-serif)}
 @media(max-width:700px){.collection-page-hero{padding:145px 7vw 75px}.collection-page-hero h1{font-size:clamp(58px,15vw,88px)}.collection-listing{padding-top:70px}.collection-note{padding:80px 8vw}}
+
+
+/* Scroll-led second act: the page turns charcoal after the intro statement */
+.mea-editorial .collectibles-section,
+.mea-editorial .category-showcase,
+.mea-editorial .new-wave-section,
+.mea-editorial .gifting-section,
+.mea-editorial .newsletter-section,
+.mea-editorial .mea-intro{
+  transition:background-color .8s ease,color .8s ease;
+}
+.mea-editorial.mea-dark-theme .collectibles-section,
+.mea-editorial.mea-dark-theme .category-showcase,
+.mea-editorial.mea-dark-theme .new-wave-section,
+.mea-editorial.mea-dark-theme .gifting-section,
+.mea-editorial.mea-dark-theme .newsletter-section{background:#101010;color:#f5f2ed}
+.mea-editorial.mea-dark-theme .collectibles-heading h2,
+.mea-editorial.mea-dark-theme .category-heading h2,
+.mea-editorial.mea-dark-theme .new-wave-caption h2,
+.mea-editorial.mea-dark-theme .gifting-copy h2{color:#f5f2ed}
+.mea-editorial.mea-dark-theme .collectibles-heading .micro-label,
+.mea-editorial.mea-dark-theme .category-heading .micro-label,
+.mea-editorial.mea-dark-theme .new-wave-top .micro-label,
+.mea-editorial.mea-dark-theme .new-wave-top span,
+.mea-editorial.mea-dark-theme .gifting-copy .micro-label{color:#aaa}
+.mea-editorial.mea-dark-theme .heading-aside,
+.mea-editorial.mea-dark-theme .new-wave-caption>p,
+.mea-editorial.mea-dark-theme .gifting-copy>p:not(.micro-label){color:#bdb8b1}
+.mea-editorial.mea-dark-theme .filter-chip{color:#aaa}
+.mea-editorial.mea-dark-theme .filter-chip.active,
+.mea-editorial.mea-dark-theme .filter-chip:hover{border-color:#f5f2ed;color:#f5f2ed}
+.mea-editorial.mea-dark-theme .product-meta h3,
+.mea-editorial.mea-dark-theme .product-price{color:#f5f2ed}
+.mea-editorial.mea-dark-theme .product-meta p,
+.mea-editorial.mea-dark-theme .gallery-hint{color:#aaa}
+.mea-editorial.mea-dark-theme .experience-switch{border-color:#3b3b3b}
+.mea-editorial.mea-dark-theme .experience-switch>span{color:#aaa}
+.mea-editorial.mea-dark-theme .experience-toggle{border-color:#444}
+.mea-editorial.mea-dark-theme .experience-option{background:#171717;color:#aaa}
+.mea-editorial.mea-dark-theme .experience-option.active{background:#f5f2ed;color:#101010}
+.mea-editorial.mea-dark-theme .category-tile{background:#242424}
+.mea-editorial.mea-dark-theme .newsletter-form{border-color:#686868}
+.mea-editorial.mea-dark-theme .newsletter-form input{color:#f5f2ed}
+.mea-editorial.mea-dark-theme .newsletter-form input::placeholder{color:#aaa}
+.mea-editorial.mea-dark-theme .newsletter-form button{background:#f5f2ed;color:#101010}
+.mea-editorial.mea-dark-theme .newsletter-note{color:#aaa}
+.mea-editorial.mea-dark-theme .site-header.mea-header.is-scrolled{background:#101010ed;color:#f5f2ed;border-color:#ffffff20}
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .desktop-nav,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .desktop-nav a,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .header-text-link,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .icon-btn,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .menu-toggle,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .currency-select,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .icon-btn span,
+.mea-editorial.mea-dark-theme .mea-header.is-scrolled .mea-wordmark{color:#f5f2ed}
+.mea-editorial.mea-dark-theme .search-panel{background:#101010;color:#f5f2ed}
+.mea-editorial.mea-dark-theme .search-panel input{color:#f5f2ed}
+@media(prefers-reduced-motion:reduce){
+ .mea-editorial .collectibles-section,.mea-editorial .category-showcase,.mea-editorial .new-wave-section,.mea-editorial .gifting-section,.mea-editorial .newsletter-section,.mea-editorial .mea-intro{transition:none}
+}
