@@ -408,3 +408,45 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 /* MEA single hero image/video media surface */
 .mea-editorial .mea-hero .hero-media{position:absolute;inset:0;overflow:hidden;background:#dedbd7}
 .mea-editorial .mea-hero .hero-media img,.mea-editorial .mea-hero .hero-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
+
+
+/* MEA hero media: fixed 16:9 frame, responsive on desktop and mobile */
+.mea-editorial .mea-hero{
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:16 / 9;
+  margin-top:109px;
+  overflow:hidden;
+}
+.mea-editorial .mea-hero .hero-media{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  aspect-ratio:16 / 9;
+}
+.mea-editorial .mea-hero .hero-media img,
+.mea-editorial .mea-hero .hero-media video{
+  width:100%;
+  height:100%;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+  object-position:center;
+}
+@media(max-width:700px){
+  .mea-editorial .mea-hero{
+    width:100%;
+    height:auto;
+    min-height:0;
+    aspect-ratio:16 / 9;
+    margin-top:95px;
+  }
+  .mea-editorial .mea-hero .hero-center-mark{width:90%;max-width:100%}
+  .mea-editorial .mea-hero .hero-mea-logo{font-size:clamp(54px,16vw,105px)}
+  .mea-editorial .mea-hero .hero-foot-left,
+  .mea-editorial .mea-hero .hero-foot-right{font-size:6px;bottom:8px;gap:7px}
+  .mea-editorial .mea-hero .hero-foot-left{left:3vw}
+  .mea-editorial .mea-hero .hero-foot-right{right:3vw}
+}
