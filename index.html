@@ -114,6 +114,9 @@
 <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow dark-eyebrow">YOUR SELECTION</p><h2>Your bag <span id="drawer-count">(0)</span></h2></div><button class="close-drawer" aria-label="Close bag">×</button></div><div class="bag-items" id="bag-items"><p class="empty-bag">Your bag is waiting for something lovely.</p></div><div class="bag-summary"><div><span>Subtotal</span><strong id="bag-subtotal">₹0</strong></div><small>Shipping and taxes calculated at checkout.</small><button class="checkout-btn" id="checkout-btn">CONTINUE TO CHECKOUT ↗</button><p class="demo-note">Checkout will be connected before launch.</p></div></aside>
 <div class="quick-modal" id="quick-modal" aria-hidden="true"><div class="quick-card"><button class="quick-close" aria-label="Close">×</button><div class="quick-image"><img id="quick-image" alt=""></div><div class="quick-info"><p class="eyebrow dark-eyebrow">MEA INTIMATES</p><h2 id="quick-name"></h2><p id="quick-price" class="quick-price"></p><p id="quick-description" class="quick-description"></p><label for="quick-size">SELECT SIZE</label><select id="quick-size"><option value="">Choose your size</option></select><button class="checkout-btn" id="quick-add">ADD TO BAG ↗</button><small class="demo-note">Size availability is shown on selection.</small></div></div></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js" defer></script>
+<script src="mea-cloud.js?v=1" defer></script>
 <script src="app.js?v=mea-connected-1" defer></script>
 <script>
 (function(){
