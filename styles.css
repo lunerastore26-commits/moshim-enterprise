@@ -371,14 +371,14 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
   align-items:center;
   justify-content:center;
   gap:0;
-  font-size:clamp(78px,12vw,158px);
+  font-size:clamp(39px,6vw,79px);
   line-height:.76;
   letter-spacing:-.08em;
   padding:0 .08em .08em 0;
 }
 .mea-editorial .hero-mea-logo span{display:block}
 @media(max-width:700px){
-  .mea-editorial .hero-mea-logo{font-size:clamp(76px,19vw,118px);line-height:.78}
+  .mea-editorial .hero-mea-logo{font-size:clamp(38px,9.5vw,59px);line-height:.78}
   .mea-editorial .mea-header .desktop-nav[data-open="yes"]{
     background:#fff;
     box-shadow:0 14px 25px #0002;
