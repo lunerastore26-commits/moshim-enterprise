@@ -87,3 +87,5 @@ setCurrency(currency);renderProducts();renderBag();
  gsap.utils.toArray(".mea-intro > *, .collectibles-heading, .category-heading, .story-copy > *, .new-wave-caption > *, .commission-copy > *, .gifting-copy > *, .newsletter-section > *, .footer-columns > *").forEach(el=>gsap.from(el,{y:28,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
  gsap.utils.toArray(".story-image img,.new-wave-image img,.gift-visual img").forEach(img=>gsap.fromTo(img,{scale:1.08},{scale:1,ease:"none",scrollTrigger:{trigger:img,start:"top bottom",end:"bottom top",scrub:1}}));
 })();
+/* Header contrast follows the page background while remaining persistent. */
+(function(){const header=$(".mea-header");if(!header)return;const sync=()=>header.classList.toggle("is-scrolled",window.scrollY>45);sync();window.addEventListener("scroll",sync,{passive:true})})();
