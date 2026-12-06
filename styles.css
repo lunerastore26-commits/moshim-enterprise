@@ -16,3 +16,89 @@
 .products-section .section-heading:after{background:#d49aa0}
 @media(max-width:640px){.hero-cloth-canvas{opacity:.82}.hero-image{opacity:.06!important}.hero{isolation:isolate}}
 @media(prefers-reduced-motion:reduce){.hero-cloth-canvas{display:none}.collection-card,.product-card,.value{will-change:auto}}
+
+
+/* MOSHIM — elevated editorial direction */
+:root{
+  --wine:#541126;--wine-deep:#12070c;--wine-mid:#76233c;
+  --rose:#c18a91;--cream:#f6f0e9;--ink:#24151b;
+  --serif:'Italiana','Bodoni MT',Georgia,serif;
+}
+::selection{background:#76233c;color:#fff}
+.site-header{position:sticky;top:0;backdrop-filter:blur(18px);background:rgba(26,11,16,.94);box-shadow:0 8px 30px rgba(15,3,8,.12)}
+.brand{gap:13px}.brand-mark{width:39px;height:39px;font-size:27px;border-color:rgba(193,138,145,.7)}
+.brand-name{font-size:14px;letter-spacing:.24em}.desktop-nav{gap:clamp(20px,3vw,48px)}
+.desktop-nav a{position:relative;padding:10px 0}.desktop-nav a:after{content:"";position:absolute;left:0;bottom:2px;width:0;height:1px;background:#d49aa0;transition:width .3s}.desktop-nav a:hover:after{width:100%}
+.hero{height:min(820px,calc(100svh - 112px));min-height:650px;background:radial-gradient(ellipse at 72% 45%,#70283c 0%,#310d1b 48%,#16070d 100%)}
+.hero-cloth-canvas{mix-blend-mode:screen;opacity:.76}
+.hero-shade{background:linear-gradient(90deg,rgba(17,4,10,.95) 0%,rgba(26,6,15,.78) 38%,rgba(22,5,12,.12) 100%),linear-gradient(0deg,rgba(14,3,8,.64),transparent 38%)}
+.hero-content{left:10%;top:17%;max-width:650px}
+.hero h1{font-size:clamp(72px,9vw,132px);letter-spacing:-.055em;line-height:.82}
+.hero h1 em{color:#e2b4b5}
+.hero-copy{font-size:14px;max-width:410px;color:#eee0dc}
+.primary-btn{padding:19px 24px;background:#a33b55;border-color:#c77b8c;letter-spacing:.2em}
+.primary-btn:hover{background:#c14d68;box-shadow:0 12px 35px #8e2c4355}
+.hero-bottom{border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+.ticker{background:#f0e6dc;color:#4b1828;border-top:1px solid #e3d2ca;border-bottom:1px solid #e3d2ca}
+.ticker b{color:#a13e57}
+.intro{max-width:1100px}
+.intro h2,.section-heading h2{letter-spacing:-.035em}
+.intro>p:last-child{font-size:14px;max-width:590px}
+.collections{padding-top:90px;padding-bottom:120px}
+.section-heading{margin-bottom:48px}
+.collection-grid{gap:13px}
+.collection-card,.collection-large{height:clamp(350px,42vw,550px);background:#d8c5bd}
+.collection-card:after{inset:25% 0 0;background:linear-gradient(180deg,transparent 12%,rgba(19,5,10,.72))}
+.collection-card img{filter:saturate(.58) contrast(1.04);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .8s}
+.collection-card:hover img{transform:scale(1.065);filter:saturate(.85) contrast(1.04)}
+.collection-number{font-size:8px;letter-spacing:.24em}
+.collection-title{font-size:clamp(30px,3vw,43px)}
+.products-section{background:linear-gradient(145deg,#210a13,#310d1b 58%,#19070e);position:relative;overflow:hidden}
+.products-section:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(205,143,153,.1);border-radius:50%;right:-250px;top:5%;pointer-events:none}
+.products-section>*{position:relative}
+.product-grid{gap:25px 17px}
+.product-image{height:auto;aspect-ratio:3/4;background:#43222d}
+.product-image img{filter:saturate(.68) contrast(1.03);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .7s}
+.product-card:hover .product-image img{transform:scale(1.055);filter:saturate(.92) contrast(1.03)}
+.product-tag{background:rgba(246,240,233,.94);letter-spacing:.18em}
+.quick-view{padding:15px;letter-spacing:.2em;background:#f6f0e9}
+.product-meta{padding:18px 2px 10px}
+.product-meta h3{font-size:25px;letter-spacing:-.015em}
+.product-meta p{letter-spacing:.08em;text-transform:uppercase;font-size:9px}
+.product-price{font-size:13px;letter-spacing:.04em}
+.campaign{background:#eee4da}
+.campaign-photo{position:relative;overflow:hidden}
+.campaign-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,8,16,.14),transparent 55%)}
+.campaign-content{padding-left:clamp(45px,10vw,150px)}
+.campaign-content h2{font-size:clamp(58px,6vw,86px);letter-spacing:-.045em}
+.values{gap:clamp(25px,5vw,80px);padding-top:115px;padding-bottom:120px}
+.value{border-top:1px solid #bda6a1}
+.value h3{font-size:29px}
+.site-footer{background:linear-gradient(135deg,#17070d,#2a0b18);padding-top:80px}
+.footer-brand .brand-mark{border-color:#b87980}
+.footer-bottom{border-color:rgba(255,255,255,.2)}
+.primary-btn,.outline-btn,.collection-card,.product-image,.filter-chip{ -webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid #d49aa0;outline-offset:4px}
+@media(min-width:1200px){.section-pad{padding-left:10vw;padding-right:10vw}.collection-grid{grid-template-columns:1.18fr 1fr 1fr}}
+@media(max-width:900px){.hero-content{left:7%}.hero h1{font-size:clamp(68px,10vw,100px)}.collection-card,.collection-large{height:390px}.product-grid{gap:22px 13px}}
+@media(max-width:640px){
+ .site-header{height:70px}.brand-mark{width:32px;height:32px}
+ .hero{min-height:640px;height:calc(90svh - 100px)}
+ .hero-content{top:19%;left:7%;right:7%}.hero h1{font-size:clamp(64px,16vw,90px);line-height:.86}
+ .hero-copy{font-size:12px;max-width:300px}
+ .hero-cloth-canvas{opacity:.64;mix-blend-mode:screen}
+ .ticker{padding:14px 0}
+ .collections{padding-top:70px;padding-bottom:80px}
+ .collection-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .collection-large{grid-column:span 2;height:390px}
+ .collection-card{height:265px}
+ .product-grid{gap:22px 10px}.product-image{height:auto;aspect-ratio:3/4}
+ .product-meta h3{font-size:20px}
+ .campaign-photo{min-height:390px}
+ .campaign-content{padding:60px 8%}
+ .values{padding-top:75px;padding-bottom:80px}
+ .site-footer{padding-top:60px}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-header,.desktop-nav a:after,.collection-card img,.product-image img{transition:none!important}
+}
