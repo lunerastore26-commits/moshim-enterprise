@@ -13,7 +13,7 @@ let products=readMEA("meaProducts",defaultProducts);
 let categories=readMEA("meaCategories",["Bras","Panties","Lingerie Sets"]);
 if(!Array.isArray(products)||!products.length)products=defaultProducts;
 if(!Array.isArray(categories)||!categories.length)categories=["Bras","Panties","Lingerie Sets"];
-const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rates={INR:1,USD:.012,GBP:.0095,EUR:.011};
 const symbols={INR:"₹",USD:"$",GBP:"£",EUR:"€"};
 let currency=localStorage.getItem("meaCurrency")||"INR";if(!symbols[currency])currency="INR";
