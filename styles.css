@@ -388,3 +388,8 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
     color:#111;
   }
 }
+
+
+/* Slightly lower the homepage hero photography */
+.mea-editorial .mea-hero .hero-collage{top:24px}
+@media(max-width:700px){.mea-editorial .mea-hero .hero-collage{top:16px}}
