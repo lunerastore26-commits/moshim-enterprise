@@ -11,7 +11,7 @@ const products = [
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rates={INR:1,USD:.012,GBP:.0095,EUR:.011};
 const symbols={INR:"₹",USD:"$",GBP:"£",EUR:"€"};
-let currency=localStorage.getItem("meaCurrency")||"INR";
+let currency=localStorage.getItem("meaCurrency")||"INR";if(!symbols[currency])currency="INR";
 const requestedCategory=new URLSearchParams(location.search).get("category");
 let activeFilter=["Bras","Panties","Lingerie Sets"].includes(requestedCategory)?requestedCategory:"All";
 let activeProduct=null,bag=[];
