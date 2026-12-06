@@ -271,3 +271,17 @@ body.mea-editorial{background:var(--mea-white);color:var(--mea-black);font-famil
 
 .mea-hero{margin-top:0;height:min(calc(100svh - 27px),940px)}
 @media(max-width:700px){.mea-hero{margin-top:0;height:calc(100svh - 27px)}}
+
+/* Collection page editorial title and introduction */
+body.collection-page-body .site-header.mea-header{top:0;background:#fff;color:#000;border-color:#00000012;backdrop-filter:blur(12px)}
+body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .mea-header .desktop-nav a,body.collection-page-body .mea-header .header-text-link,body.collection-page-body .mea-header .icon-btn,body.collection-page-body .mea-header .menu-toggle,body.collection-page-body .mea-header .currency-select,body.collection-page-body .mea-header .icon-btn span,body.collection-page-body .mea-header .mea-wordmark{color:#000}
+.collection-page-hero{padding:180px 8vw 100px;background:#f8f8f6;color:#000}
+.collection-page-hero .micro-label{color:#777}
+.collection-page-hero h1{font:500 clamp(64px,10vw,132px)/.86 var(--mea-sans);letter-spacing:-.09em;margin:0 0 24px}
+.collection-page-hero h1 em{font-family:var(--mea-serif);font-weight:400}
+.collection-page-hero>p:last-child{font:italic 15px var(--mea-serif);color:#777}
+.collection-listing{padding-top:90px}
+.collection-note{padding:100px 20px;text-align:center;background:#fff}
+.collection-note h2{font:500 clamp(34px,5vw,62px)/1.08 var(--mea-sans);letter-spacing:-.06em;margin:0 auto 28px}
+.collection-note h2 em{font:italic 400 1em var(--mea-serif)}
+@media(max-width:700px){.collection-page-hero{padding:145px 7vw 75px}.collection-page-hero h1{font-size:clamp(58px,15vw,88px)}.collection-listing{padding-top:70px}.collection-note{padding:80px 8vw}}
