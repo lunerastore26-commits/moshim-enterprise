@@ -37,3 +37,17 @@
 .collection-orbit .collection-card:nth-child(3){transform:translate(-50%,-50%) rotateY(240deg) translateZ(205px)}
 }
 @media(prefers-reduced-motion:reduce){.collection-orbit{animation:none;transform:none}.collection-orbit .collection-card{position:relative;left:auto;top:auto;margin:0 8px 14px;display:inline-block;vertical-align:top;transform:none!important;width:min(44%,320px);height:300px}}
+
+
+/* Homepage curated products — rotating horizontal 3D product carousel */
+.products-section{overflow:hidden;perspective:1800px}
+.product-orbit{height:clamp(560px,55vw,720px);display:block;position:relative;transform-style:preserve-3d;perspective:1800px;animation:meaProductsOrbit 34s linear infinite;transform-origin:center center}
+.product-orbit:hover{animation-play-state:paused}
+.product-orbit .product-card{position:absolute;left:50%;top:50%;width:clamp(190px,20vw,270px);transform-style:preserve-3d;backface-visibility:hidden;transform:translate(-50%,-50%) rotateY(var(--product-angle)) translateZ(clamp(310px,34vw,460px))}
+.product-orbit .product-image{aspect-ratio:3/4}
+@keyframes meaProductsOrbit{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@media(max-width:640px){
+.product-orbit{height:470px;perspective:1000px;animation-duration:38s}
+.product-orbit .product-card{width:clamp(155px,47vw,205px);transform:translate(-50%,-50%) rotateY(var(--product-angle)) translateZ(225px)}
+.product-orbit .product-meta h3{font-size:17px}
+}
