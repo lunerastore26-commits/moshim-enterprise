@@ -30,22 +30,25 @@ $("#checkout-btn").addEventListener("click",()=>toast("Checkout will be activate
 $(".search-toggle").addEventListener("click",()=>{$("#search-panel").classList.toggle("open");$("#search-input").focus()});$("#search-close").addEventListener("click",()=>{$("#search-panel").classList.remove("open");$("#search-input").value="";renderProducts()});$("#search-input").addEventListener("input",renderProducts);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeBag();closeQuick();$("#search-panel").classList.remove("open")}});
 renderProducts();renderBag();
-/* Editorial motion system */
+/* MEA cinematic motion system */
 (function(){
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const nav=document.querySelector(".desktop-nav");
- if(window.innerWidth<=640)nav.style.display="none";
- document.querySelector(".menu-toggle").addEventListener("click",()=>{
-  const open=nav.dataset.open==="yes";nav.dataset.open=open?"no":"yes";
-  nav.style.display=open?"none":"flex";nav.style.position=open?"":"absolute";nav.style.top=open?"":"70px";nav.style.left="0";nav.style.right="0";nav.style.padding="25px 7vw";nav.style.background="#080808";nav.style.flexDirection="column";nav.style.zIndex="35";
+ const menu=document.querySelector(".menu-toggle");
+ menu.addEventListener("click",()=>{
+  const open=nav.dataset.open==="yes";
+  nav.dataset.open=open?"no":"yes";
+  nav.style.display=open?"none":"flex";
+  menu.setAttribute("aria-expanded",String(!open));
  });
- nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{if(innerWidth<=640){nav.style.display="none";nav.dataset.open="no";}}));
+ nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{if(innerWidth<=640){nav.style.display="none";nav.dataset.open="no";menu.setAttribute("aria-expanded","false");}}));
  if(reduce||!window.gsap)return;
  gsap.registerPlugin(ScrollTrigger);
- gsap.from(".hero-copy > *",{y:35,opacity:0,duration:1,stagger:.13,ease:"power3.out",delay:.12});
- gsap.from(".hero-visual",{x:35,opacity:0,duration:1.2,ease:"power3.out",delay:.2});
- gsap.utils.toArray(".intro > *, .section-heading, .collection-card, .campaign-content > *, .value, .newsletter > *, .footer-top > *").forEach(el=>gsap.from(el,{y:32,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
- gsap.to(".campaign-image img",{yPercent:-7,ease:"none",scrollTrigger:{trigger:".campaign",start:"top bottom",end:"bottom top",scrub:1}});
+ gsap.from(".hero-copy > *",{y:45,opacity:0,duration:1.05,stagger:.14,ease:"power4.out",delay:.18});
+ gsap.from(".hero-visual",{scale:.94,opacity:0,duration:1.4,ease:"power3.out",delay:.25});
+ gsap.utils.toArray(".intro > *, .section-heading, .collection-card, .product-card, .campaign-content > *, .value, .newsletter > *, .footer-top > *").forEach(el=>gsap.from(el,{y:38,opacity:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
+ gsap.to(".campaign-image img",{yPercent:-8,ease:"none",scrollTrigger:{trigger:".campaign",start:"top bottom",end:"bottom top",scrub:1}});
+ gsap.to(".hero-image",{scale:1.08,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
  const grid=document.querySelector("#product-grid");
- if(grid&&window.MutationObserver)new MutationObserver(()=>gsap.fromTo(grid.querySelectorAll(".product-card"),{y:24,opacity:0},{y:0,opacity:1,duration:.55,stagger:.07,ease:"power2.out"})).observe(grid,{childList:true});
+ if(grid&&window.MutationObserver)new MutationObserver(()=>gsap.fromTo(grid.querySelectorAll(".product-card"),{y:25,opacity:0},{y:0,opacity:1,duration:.5,stagger:.06,ease:"power2.out"})).observe(grid,{childList:true});
 })();
