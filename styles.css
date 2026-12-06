@@ -123,3 +123,5 @@ body{background:var(--red);color:var(--white)}
  .newsletter{padding:75px 7vw}
 }
 @media(prefers-reduced-motion:reduce){.hero-image{animation:none}}
+
+@media(max-width:640px){.desktop-nav{color:#fff;background:#080808!important}.desktop-nav a{color:#fff;padding:7px 0}.desktop-nav a:after{background:var(--red)}}
