@@ -393,3 +393,8 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 /* Slightly lower the homepage hero photography */
 .mea-editorial .mea-hero .hero-collage{top:24px}
 @media(max-width:700px){.mea-editorial .mea-hero .hero-collage{top:16px}}
+
+
+/* Keep the hero fully below the announcement and navigation bars */
+.mea-editorial .mea-hero{margin-top:109px;height:min(calc(100svh - 109px),940px)}
+@media(max-width:700px){.mea-editorial .mea-hero{margin-top:95px;height:calc(100svh - 95px);min-height:600px}}
