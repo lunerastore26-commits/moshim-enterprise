@@ -28,7 +28,6 @@ $(".bag-toggle").addEventListener("click",openBag);$(".close-drawer").addEventLi
 $("#bag-items").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;bag=bag.filter(x=>!(x.id===Number(b.dataset.remove)&&x.size===b.dataset.size));saveBag()});
 $("#checkout-btn").addEventListener("click",()=>toast("Checkout will be activated after payment and order setup."));
 $(".search-toggle").addEventListener("click",()=>{$("#search-panel").classList.toggle("open");$("#search-input").focus()});$("#search-close").addEventListener("click",()=>{$("#search-panel").classList.remove("open");$("#search-input").value="";renderProducts()});$("#search-input").addEventListener("input",renderProducts);
-$(".menu-toggle").addEventListener("click",()=>{const nav=$(".desktop-nav");const open=nav.style.display==="flex";nav.style.display=open?"none":"flex";nav.style.position=open?"":"absolute";nav.style.top=open?"":"70px";nav.style.left=open?"":"0";nav.style.right=open?"":"0";nav.style.padding=open?"":"25px";nav.style.background=open?"":"#1a0b10";nav.style.flexDirection="column";nav.style.zIndex="30"});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeBag();closeQuick();$("#search-panel").classList.remove("open")}});
 renderProducts();renderBag();
 /* MOSHIM motion direction: hero entrance, scroll reveals and product choreography. */
@@ -60,4 +59,24 @@ renderProducts();renderBag();
       if(window.innerWidth<=640){nav.style.display="none";nav.style.position="";nav.style.top="";nav.style.left="";nav.style.right="";nav.style.padding="";}
     });
   });
+})();
+
+/* Editorial motion system */
+(function(){
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const nav=document.querySelector(".desktop-nav");
+ if(window.innerWidth<=640)nav.style.display="none";
+ document.querySelector(".menu-toggle").addEventListener("click",()=>{
+  const open=nav.dataset.open==="yes";nav.dataset.open=open?"no":"yes";
+  nav.style.display=open?"none":"flex";nav.style.position=open?"":"absolute";nav.style.top=open?"":"70px";nav.style.left="0";nav.style.right="0";nav.style.padding="25px 7vw";nav.style.background="#FAFBFB";nav.style.flexDirection="column";nav.style.zIndex="35";
+ });
+ nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{if(innerWidth<=640){nav.style.display="none";nav.dataset.open="no";}}));
+ if(reduce||!window.gsap)return;
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from(".hero-copy > *",{y:35,opacity:0,duration:1,stagger:.13,ease:"power3.out",delay:.12});
+ gsap.from(".hero-visual",{x:35,opacity:0,duration:1.2,ease:"power3.out",delay:.2});
+ gsap.utils.toArray(".intro > *, .section-heading, .collection-card, .campaign-content > *, .value, .newsletter > *, .footer-top > *").forEach(el=>gsap.from(el,{y:32,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
+ gsap.to(".campaign-image img",{yPercent:-7,ease:"none",scrollTrigger:{trigger:".campaign",start:"top bottom",end:"bottom top",scrub:1}});
+ const grid=document.querySelector("#product-grid");
+ if(grid&&window.MutationObserver)new MutationObserver(()=>gsap.fromTo(grid.querySelectorAll(".product-card"),{y:24,opacity:0},{y:0,opacity:1,duration:.55,stagger:.07,ease:"power2.out"})).observe(grid,{childList:true});
 })();
