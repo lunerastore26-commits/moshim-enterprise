@@ -1,0 +1,26 @@
+/* MEA catalogue sync + verified owner access. Uses the existing Firebase project and admin identity. */
+(function(){
+"use strict";
+const cfg={apiKey:"AIzaSyDkd2oQTREh6JNs9Kh3Q8B-9DvPDk1sSzc",authDomain:"lunera-store.firebaseapp.com",projectId:"lunera-store",storageBucket:"lunera-store.firebasestorage.app",messagingSenderId:"758539336952",appId:"1:758539336952:web:fcea0182f0976804aa0f0d"};
+const ADMIN="lunerastore26@gmail.com",KEYS=["meaProducts","meaCategories","meaHeroSlides"];
+let auth,db,admin=null,ready=false;
+function localSet(k,v){localStorage.setItem(k,JSON.stringify(v))}
+async function read(){
+ if(!db)return;
+ try{const s=await db.collection("site").doc("catalogue").get();if(!s.exists)return;const d=s.data()||{};let changed=false;
+ KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(d,k)){const v=JSON.stringify(d[k]);if(localStorage.getItem(k)!==v){localStorage.setItem(k,v);changed=true}}});
+ if(changed)window.dispatchEvent(new CustomEvent("mea:catalogue-updated",{detail:d}));
+ }catch(e){console.warn("MEA catalogue sync:",e.message||e)}
+}
+const api={
+ get admin(){return admin},
+ async signIn(email,password){await ready;if(String(email).toLowerCase()!==ADMIN)throw Error("This account is not authorised for MEA management.");const c=await auth.signInWithEmailAndPassword(email,password);if(!c.user.emailVerified){await auth.signOut();throw Error("Verify the admin email before entering the panel.")}if(c.user.email.toLowerCase()!==ADMIN){await auth.signOut();throw Error("Owner account only.")}admin=c.user;return c.user},
+ async signOut(){await auth.signOut();admin=null},
+ async reset(email){await ready;if(String(email).toLowerCase()!==ADMIN)throw Error("Enter the owner email address.");return auth.sendPasswordResetEmail(email)},
+ async save(values){await ready;if(!admin||!admin.emailVerified||admin.email.toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const clean={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(values,k))clean[k]=values[k]});await db.collection("site").doc("catalogue").set(clean,{merge:true});KEYS.forEach(k=>{if(k in clean)localSet(k,clean[k])});window.dispatchEvent(new CustomEvent("mea:catalogue-updated",{detail:clean}));return true},
+ async refresh(){await ready;await read()}
+};
+window.MEACLOUD=api;
+const boot=(async()=>{if(!window.firebase)throw Error("Firebase libraries did not load.");if(!firebase.apps.length)firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();try{await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(_){}auth.onAuthStateChanged(u=>{admin=u&&u.emailVerified&&String(u.email||"").toLowerCase()===ADMIN?u:null;window.dispatchEvent(new CustomEvent("mea:admin-state",{detail:{admin:!!admin}}))});ready=true;await read()})();
+ready=boot.then(()=>true);
+})();
