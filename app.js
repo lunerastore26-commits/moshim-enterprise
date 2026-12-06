@@ -92,14 +92,11 @@ setCurrency(currency);renderProducts();renderBag();
 (function(){const header=$(".mea-header");if(!header)return;const sync=()=>header.classList.toggle("is-scrolled",window.scrollY>45);sync();window.addEventListener("scroll",sync,{passive:true})})();
 
 
-/* Switch the editorial palette after the intro statement has passed */
+/* Scroll palette trigger (kept in sync with the page-level fallback). */
 (function(){
  const intro=$(".mea-intro");
  if(!intro||!document.body.classList.contains("mea-editorial"))return;
- const syncTheme=()=>{
-   const threshold=intro.offsetTop+intro.offsetHeight-80;
-   document.body.classList.toggle("mea-dark-theme",window.scrollY>=threshold);
- };
+ const syncTheme=()=>document.body.classList.toggle("mea-dark-theme",intro.getBoundingClientRect().bottom<=window.innerHeight*.72);
  syncTheme();
  window.addEventListener("scroll",syncTheme,{passive:true});
  window.addEventListener("resize",syncTheme,{passive:true});
