@@ -7,7 +7,7 @@
 <title>About MEA — Intimates, Considered</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=nav-colour-3">
+<link rel="stylesheet" href="styles.css?v=founder-photo-1">
 </head>
 <body class="mea-editorial mea-about-page">
 <div class="announcement"><span>THE ART OF FEELING GOOD</span><i>✳</i><span>DESIGNED FOR EVERY LAYER</span></div>
@@ -44,6 +44,7 @@
 <div class="manifesto-backdrop"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=90" alt=""></div><div class="manifesto-overlay"></div>
 <div class="manifesto-mark">MEA</div><div class="manifesto-copy"><p class="micro-label">WHAT WE BELIEVE</p><p>Thoughtful essentials, made with care, designed to stay with you. Feel good in your own way — every day.</p><span>FEEL GOOD. LOOK CLOSER.</span></div>
 </section>
+<section class="mea-founder-section" id="mea-founder-section" aria-label="MEA founder"><div class="mea-founder-copy"><p class="micro-label">THE PEOPLE BEHIND MEA</p><h2>Meet the<br><em>founder.</em></h2><p>Built with a belief in thoughtful design, considered comfort and confidence in every layer.</p></div><figure class="mea-founder-portrait"><img id="mea-founder-photo" src="" alt="MEA founder" loading="lazy"></figure></section>
 <section class="newsletter-section"><p class="micro-label">NOTES FROM MEA</p><h2>A little more MEA<br>in your <em>inbox.</em></h2><a class="underlined-link" href="mailto:hello@moshimenterprise.in">SAY HELLO <span>↗</span></a></section>
 </main>
 <footer class="mea-footer">
@@ -65,6 +66,12 @@
 <script src="mea-cloud.js?v=about-photos-1"></script>
 <script>
 (function(){
+ const founderSection=document.getElementById("mea-founder-section");
+ const founderImage=document.getElementById("mea-founder-photo");
+ function renderFounder(){let url="";try{url=localStorage.getItem("meaFounderPhoto")||""}catch(_){}if(founderSection){founderSection.style.display=url?"grid":"none";if(url)founderImage.src=url;else founderImage.removeAttribute("src")}}
+ renderFounder();
+ window.addEventListener("mea:catalogue-ready",renderFounder,{once:true});
+ window.addEventListener("mea:catalogue-updated",renderFounder);
  const host=document.getElementById("about-photo-grid");
  function render(){
   let data=null;try{data=JSON.parse(localStorage.getItem("meaAboutPhotos")||"null")}catch(_){}
