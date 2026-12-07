@@ -63,18 +63,26 @@ function renderProducts(){
  const filters=$("#filters");
  if(filters)filters.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
  const list=products.filter(p=>(activeFilter==="All"||p.category===activeFilter)&&(!term||p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term)));
- grid.innerHTML=list.map(p=>'<article class="product-card"><div class="product-image" data-open="'+p.id+'"><img loading="lazy" src="'+(p.image||(p.images&&p.images[0])||"")+'" alt="'+p.name+'"><span class="product-tag">'+p.tag+'</span><button class="quick-view" data-open="'+p.id+'">QUICK VIEW +</button></div><div class="product-meta"><h3>'+p.name+'</h3><p>'+p.category+' · '+p.color+'</p><div class="product-price">'+(p.oldPrice?'<del>'+money(p.oldPrice)+'</del>':'')+money(p.price)+'</div></div></article>').join("")||'<p class="no-products">No pieces found. Try another search.</p>';
+ const cardMarkup=list.map(p=>'<article class="product-card"><div class="product-image" data-open="'+p.id+'"><img loading="lazy" src="'+(p.image||(p.images&&p.images[0])||"")+'" alt="'+p.name+'"><span class="product-tag">'+p.tag+'</span><button class="quick-view" data-open="'+p.id+'">QUICK VIEW +</button></div><div class="product-meta"><h3>'+p.name+'</h3><p>'+p.category+' · '+p.color+'</p><div class="product-price">'+(p.oldPrice?'<del>'+money(p.oldPrice)+'</del>':'')+money(p.price)+'</div></div></article>').join("");
+ grid.innerHTML=cardMarkup||'<p class="no-products">No pieces found. Try another search.</p>';
  clearInterval(productAutoScrollTimer);
  if(list.length>1){
+  // Repeat the same sequence once so the next products enter from the right forever.
+  grid.insertAdjacentHTML("beforeend",cardMarkup);
   productAutoScrollTimer=window.setInterval(()=>{
    if(document.hidden||grid.matches(":hover")||grid.contains(document.activeElement))return;
-   const first=grid.querySelector(".product-card");
-   if(!first||grid.scrollWidth<=grid.clientWidth+4)return;
+   const first=grid.querySelector(".product-card"),secondSet=grid.querySelectorAll(".product-card")[list.length];
+   if(!first||!secondSet||grid.scrollWidth<=grid.clientWidth+4)return;
    const gap=parseFloat(getComputedStyle(grid).columnGap||getComputedStyle(grid).gap)||0;
    const step=first.getBoundingClientRect().width+gap;
-   const max=grid.scrollWidth-grid.clientWidth;
-   if(grid.scrollLeft>=max-4)grid.scrollTo({left:0,behavior:"smooth"});
-   else grid.scrollBy({left:step,top:0,behavior:"smooth"});
+   const loopWidth=secondSet.offsetLeft-first.offsetLeft;
+   if(loopWidth<=grid.clientWidth+4)return;
+   if(grid.scrollLeft>=loopWidth-4){
+    grid.style.scrollBehavior="auto";
+    grid.scrollLeft-=loopWidth;
+    grid.style.scrollBehavior="";
+   }
+   grid.scrollBy({left:step,top:0,behavior:"smooth"});
   },3000);
  }
 }
