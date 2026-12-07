@@ -700,3 +700,42 @@ body.product-detail-page-body .detail-gallery .detail-photo img{
   body.product-detail-page-body .detail-gallery .detail-photo,
   body.product-detail-page-body .detail-gallery .detail-photo:first-child{aspect-ratio:4/5}
 }
+
+
+/* Final navigation correction: product page uses the same header states as home */
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled),
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-wordmark{
+  background:#080808!important;color:#fff!important;border-color:#ffffff40!important;
+}
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .desktop-nav,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .desktop-nav a,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .header-text-link,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .icon-btn,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .menu-toggle,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .currency-select,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .icon-btn span{
+  color:#fff!important;
+}
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled{
+  background:#fffffff2!important;color:#000!important;border-color:#00000012!important;
+}
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .desktop-nav,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .desktop-nav a,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .header-text-link,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .icon-btn,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .menu-toggle,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .currency-select,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .mea-wordmark,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .icon-btn span{
+  color:#000!important;
+}
+@media(max-width:700px){
+ body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav[data-open="yes"]{
+  background:#fff!important;border-top:1px solid #eee!important;
+ }
+ body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav[data-open="yes"],
+ body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav[data-open="yes"] a{
+  color:#111!important;
+ }
+ body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav[data-open="yes"] a:after{background:#111!important}
+}
