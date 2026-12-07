@@ -241,7 +241,7 @@ body.mea-editorial{background:var(--mea-white);color:var(--mea-black);font-famil
  .mea-manifesto{height:530px}.manifesto-mark{font-size:45vw}.manifesto-copy>p:not(.micro-label){font-size:14px}
  .commission-section{grid-template-columns:1fr;padding:85px 7vw;gap:45px}
  .commission-copy h2{font-size:58px}
- .commission-images{grid-template-columns:1fr 1fr;gap:9px}.commission-images div{height:300px}.commission-images div:nth-child(2){height:240px;margin-top:60px}
+ .commission-images{grid-template-columns:1fr 1fr;gap:9px}.commission-images div{height:auto;aspect-ratio:4/5}.commission-images div:nth-child(2){height:auto;aspect-ratio:4/5;margin-top:60px}
  .gifting-section{grid-template-columns:1fr}.gifting-copy{padding:80px 8vw}.gift-visual{min-height:380px;height:380px}
  .newsletter-section{padding:90px 7vw 100px}.newsletter-section h2{font-size:38px}
  .newsletter-form{padding-left:15px}.newsletter-form button{padding:13px 12px;font-size:7px}
