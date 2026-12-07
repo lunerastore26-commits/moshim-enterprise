@@ -176,8 +176,8 @@ body.mea-editorial{background:var(--mea-white);color:var(--mea-black);font-famil
 .commission-copy h2{font:600 clamp(45px,6vw,82px)/.91 var(--mea-sans);letter-spacing:-.07em;margin:0 0 30px}
 .commission-copy>p:not(.micro-label){font:italic 14px/1.9 var(--mea-serif);color:#c4c4c4;max-width:390px;margin-bottom:32px}
 .commission-images{display:grid;grid-template-columns:1fr .82fr;gap:14px;align-items:center}
-.commission-images div{height:490px;overflow:hidden;background:#222}
-.commission-images div:nth-child(2){height:370px;margin-top:110px}
+.commission-images div{height:auto;aspect-ratio:4/5;overflow:hidden;background:#222}
+.commission-images div:nth-child(2){height:auto;aspect-ratio:4/5;margin-top:110px}
 .commission-images img{width:100%;height:100%;object-fit:cover}
 .gifting-section{display:grid;grid-template-columns:.9fr 1.1fr;min-height:640px;background:#f8f8f6;color:#000}
 .gifting-copy{align-self:center;padding:90px 12%}
