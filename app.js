@@ -113,6 +113,13 @@ function applyHeroMedia(media){
  else{video.style.display="none";img.style.display="block";img.src=media&&media.url?media.url:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=90";}
 }
 applyHeroMedia(heroSlides);
+const heroHost=$("#meaHeroMedia");
+window.addEventListener("mea:catalogue-ready",()=>{
+ heroSlides=readMEA("meaHeroSlides",heroSlides);
+ applyHeroMedia(heroSlides);
+ heroHost?.classList.add("mea-media-ready");
+},{once:true});
+window.setTimeout(()=>heroHost?.classList.add("mea-media-ready"),1800);
 /* Experience selector */
 $$("[data-experience]").forEach(btn=>btn.addEventListener("click",()=>{$$("[data-experience]").forEach(x=>x.classList.toggle("active",x===btn));document.body.classList.toggle("mea-experience",btn.dataset.experience==="mea");localStorage.setItem("meaExperience",btn.dataset.experience)}));
 if(localStorage.getItem("meaExperience")==="mea"){$(".experience-option[data-experience='mea']")?.classList.add("active");document.body.classList.add("mea-experience");$(".experience-option[data-experience='classic']")?.classList.remove("active")}
