@@ -34,6 +34,12 @@ const api={
  async signOut(){await auth.signOut();admin=null},
  async reset(email){await ready;if(String(email).toLowerCase()!==ADMIN)throw Error("Enter the owner email address.");return auth.sendPasswordResetEmail(email)},
  async save(values){await ready;if(!admin||!admin.emailVerified||admin.email.toLowerCase()!==ADMIN)throw Error("Verified owner sign-in required.");const clean={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(values,k))clean[k]=values[k]});await db.collection("site").doc("catalogue").set(clean,{merge:true});KEYS.forEach(k=>{if(k in clean)localSet(k,clean[k])});window.dispatchEvent(new CustomEvent("mea:catalogue-updated",{detail:clean}));return true},
+ async customerSignUp(name,email,password,phone){await ready;const c=await auth.createUserWithEmailAndPassword(email,password);await c.user.updateProfile({displayName:name});await db.collection("customers").doc(c.user.uid).set({name,email,phone,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});return c.user},
+ async customerSignIn(email,password){await ready;const c=await auth.signInWithEmailAndPassword(email,password);return c.user},
+ async customerSignOut(){await auth.signOut()},
+ currentCustomer(){return auth&&auth.currentUser?auth.currentUser:null},
+ async createOrder(order){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in or create an account before placing an order.");const ref=await db.collection("customers").doc(u.uid).collection("orders").add({...order,uid:u.uid,email:u.email,status:"New",paymentMethod:"Cash on Delivery",createdAt:firebase.firestore.FieldValue.serverTimestamp()});return ref.id},
+ async listCustomerOrders(){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in to view your orders.");const s=await db.collection("customers").doc(u.uid).collection("orders").orderBy("createdAt","desc").get();return s.docs.map(d=>({id:d.id,...d.data()}))},
  async refresh(){await ready;await read()}
 };
 window.MEACLOUD=api;
