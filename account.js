@@ -12,5 +12,5 @@ $("#account-signup")?.addEventListener("submit",async e=>{e.preventDefault();con
 $("#account-signout")?.addEventListener("click",async()=>{await MEACLOUD.customerSignOut();location.reload()});
 document.querySelectorAll("[data-orders]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.orders;document.querySelectorAll("[data-orders]").forEach(x=>x.classList.toggle("active",x===b));render()}));
 const init=()=>{const u=MEACLOUD.currentCustomer();if(u)show(u)};
-setTimeout(init,350);
+if(window.MEACLOUD?.onCustomerChange)MEACLOUD.onCustomerChange(user=>{if(user)show(user);else{$("#account-auth").hidden=false;$("#account-orders").hidden=true}});else setTimeout(init,700);
 })();
