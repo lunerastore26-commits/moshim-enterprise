@@ -610,3 +610,15 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.mea-editorial{font-family:var(--mea-sans);font-synthesis:none;-webkit-font-smoothing:antialiased}
 .mea-editorial :where(h1,h2,h3,p,a,button,input,select,textarea,strong,b,small,span){font-synthesis:none}
+
+
+/* About Us copy layout in the founder portrait section */
+.mea-founder-copy .mea-founder-description{max-width:560px;color:#666;font:13px/1.85 var(--mea-sans)}
+.mea-founder-copy .mea-founder-description p{margin:0 0 16px}
+.mea-founder-copy .mea-founder-description h3{font:600 12px/1.5 var(--mea-sans);letter-spacing:.04em;color:#111;margin:22px 0 10px}
+.mea-founder-copy .mea-founder-description ul{margin:0 0 18px;padding-left:19px}
+.mea-founder-copy .mea-founder-description li{padding:3px 0}
+.mea-founder-copy .mea-founder-description .mea-promise-line{font:italic 500 18px/1.45 var(--mea-serif);letter-spacing:0;margin:22px 0 14px}
+.mea-founder-portrait figcaption{padding-top:9px;color:#888;font:9px/1.5 var(--mea-sans)}
+.mea-founder-portrait figcaption a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:700px){.mea-founder-copy .mea-founder-description{font-size:11px;line-height:1.75}.mea-founder-copy .mea-founder-description .mea-promise-line{font-size:15px}}
