@@ -80,6 +80,6 @@ $("#saveOtherPhotos")?.addEventListener("click",async()=>{const b=$("#saveOtherP
 $("#resetOtherPhotos")?.addEventListener("click",async()=>{try{await resetOtherPhotos()}catch(e){status("#otherPhotoStatus",e.message);toast(e.message)}});
 document.querySelectorAll("[data-other-photo]").forEach(input=>input.addEventListener("change",e=>{const key=e.target.dataset.otherPhoto,file=e.target.files&&e.target.files[0];if(!file)return;if(!validImage(file)){e.target.value="";toast("Choose JPG, PNG or WebP under 10 MB.");return}otherPhotoFiles[key]=file;renderOtherPhotos()}));
 $("#removeFounderPhoto")?.addEventListener("click",async()=>{if(!confirm("Remove the founder photo from the About page?"))return;const b=$("#removeFounderPhoto");b.disabled=true;try{await removeFounderPhoto()}catch(e){status("#founderPhotoStatus",e.message);toast(e.message)}finally{b.disabled=false}});
-window.addEventListener("mea:catalogue-updated",()=>{load();renderCats();renderHero();renderProducts();renderAboutPhotos();renderFounderPhoto();renderFounderDetails()});
+window.addEventListener("mea:catalogue-updated",()=>{load();renderCats();renderHero();renderProducts();renderAboutPhotos();renderFounderPhoto();renderFounderDetails();renderOtherPhotos()});
 window.addEventListener("DOMContentLoaded",()=>{});
 })();
