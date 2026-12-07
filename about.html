@@ -18,7 +18,7 @@
 </nav>
 <a class="mea-wordmark" href="index.html" aria-label="MEA home">MEA<span>®</span></a>
 <div class="header-actions mea-header-actions">
-<a class="header-text-link" href="about.html" aria-current="page">OUR STORY</a><a class="header-text-link" href="collection.html">NEW EDIT</a>
+<a class="header-text-link" href="about.html" aria-current="page">OUR STORY</a><a class="header-text-link" href="collection.html">NEW EDIT</a><a class="header-text-link" id="mea-owner-manage" href="manage.html" style="display:none">MANAGE</a>
 <a class="icon-btn" href="collection.html" aria-label="Shop collection">SHOP ↗</a>
 <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
 </div>
@@ -88,4 +88,5 @@
  window.addEventListener("mea:catalogue-updated",render);
 })();
 </script>
+<script>(function(){var link=document.getElementById("mea-owner-manage");if(!link)return;function update(e){link.style.display=e&&e.detail&&e.detail.admin?"":"none"}window.addEventListener("mea:admin-state",update);if(window.MEACLOUD&&window.MEACLOUD.admin)link.style.display="";})();</script>
 </body></html>
