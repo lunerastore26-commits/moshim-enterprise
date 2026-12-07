@@ -12,6 +12,7 @@ const readMEA=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)|
 let products=readMEA("meaProducts",defaultProducts);
 let categories=readMEA("meaCategories",["Bras","Panties","Lingerie Sets"]);
 let featuredCategories=readMEA("meaFeaturedCategories",categories.slice(0,3));
+let categoryCovers=readMEA("meaCategoryCovers",{});
 if(!Array.isArray(products)||!products.length)products=defaultProducts;
 if(!Array.isArray(categories)||!categories.length)categories=["Bras","Panties","Lingerie Sets"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -50,7 +51,7 @@ function renderFeaturedCategories(){
  ];
  host.innerHTML=chosen.map((c,i)=>{
   const p=products.find(x=>x.category===c&&(x.image||(x.images&&x.images[0])));
-  const src=p?(p.image||(p.images&&p.images[0])):fallback[i%fallback.length];
+  const src=categoryCovers&&categoryCovers[c] ? categoryCovers[c] : (p?(p.image||(p.images&&p.images[0])):fallback[i%fallback.length]);
   const safe=String(c).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   return '<a class="category-tile" href="collection.html?category='+encodeURIComponent(c)+'"><img src="'+src+'" alt="'+safe+' collection" loading="lazy"><span class="category-name">'+safe.toUpperCase()+'</span><span class="category-explore">EXPLORE ↗</span></a>';
  }).join("")||'<p class="no-products">Explore the MEA collection soon.</p>';
@@ -176,6 +177,7 @@ window.addEventListener("mea:catalogue-updated",event=>{
  if(Array.isArray(d.meaProducts)){products=d.meaProducts;localStorage.setItem("meaProducts",JSON.stringify(products));}
  if(Array.isArray(d.meaCategories)){categories=d.meaCategories;localStorage.setItem("meaCategories",JSON.stringify(categories));if(!categories.includes(activeFilter))activeFilter="All";}
  if(Array.isArray(d.meaFeaturedCategories)){featuredCategories=d.meaFeaturedCategories;localStorage.setItem("meaFeaturedCategories",JSON.stringify(featuredCategories));}
+ if(d.meaCategoryCovers&&typeof d.meaCategoryCovers==="object"){categoryCovers=d.meaCategoryCovers;localStorage.setItem("meaCategoryCovers",JSON.stringify(categoryCovers));}
  if(d.meaHeroSlides){heroSlides=d.meaHeroSlides;localStorage.setItem("meaHeroSlides",JSON.stringify(heroSlides));applyHeroMedia(heroSlides);}
  renderProducts();renderBag();
 });
