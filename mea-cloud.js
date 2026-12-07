@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const cfg={apiKey:"AIzaSyDkd2oQTREh6JNs9Kh3Q8B-9DvPDk1sSzc",authDomain:"lunera-store.firebaseapp.com",projectId:"lunera-store",storageBucket:"lunera-store.firebasestorage.app",messagingSenderId:"758539336952",appId:"1:758539336952:web:fcea0182f0976804aa0f0d"};
-const ADMIN="lunerastore26@gmail.com",KEYS=["meaProducts","meaCategories","meaHeroSlides","meaFeaturedCategories","meaAboutPhotos","meaFounderPhoto"];
+const ADMIN="lunerastore26@gmail.com",KEYS=["meaProducts","meaCategories","meaHeroSlides","meaFeaturedCategories","meaAboutPhotos","meaFounderPhoto","meaFounderName","meaFounderDescription"];
 let auth,db,admin=null,ready=false;
 function localSet(k,v){localStorage.setItem(k,JSON.stringify(v))}
 async function read(){
