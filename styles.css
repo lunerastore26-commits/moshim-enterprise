@@ -500,3 +500,9 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 @media(prefers-reduced-motion:reduce){
   .mea-editorial .category-track .category-tile{animation:none;transform:none}
 }
+
+/* Stable first paint: wait for the saved MEA hero media before showing it. */
+.mea-editorial .mea-hero .hero-media img,
+.mea-editorial .mea-hero .hero-media video{opacity:0;transition:opacity .2s ease}
+.mea-editorial .mea-hero .hero-media.mea-media-ready img,
+.mea-editorial .mea-hero .hero-media.mea-media-ready video{opacity:1}
