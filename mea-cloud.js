@@ -38,6 +38,7 @@ const api={
  async customerSignIn(email,password){await ready;const c=await auth.signInWithEmailAndPassword(email,password);return c.user},
  async customerSignOut(){await auth.signOut()},
  currentCustomer(){return auth&&auth.currentUser?auth.currentUser:null},
+ onCustomerChange(callback){if(!auth)return ()=>{};return auth.onAuthStateChanged(callback)},
  async createOrder(order){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in or create an account before placing an order.");const ref=await db.collection("customers").doc(u.uid).collection("orders").add({...order,uid:u.uid,email:u.email,status:"New",paymentMethod:"Cash on Delivery",createdAt:firebase.firestore.FieldValue.serverTimestamp()});return ref.id},
  async listCustomerOrders(){await ready;const u=auth.currentUser;if(!u)throw Error("Please sign in to view your orders.");const s=await db.collection("customers").doc(u.uid).collection("orders").orderBy("createdAt","desc").get();return s.docs.map(d=>({id:d.id,...d.data()}))},
  async refresh(){await ready;await read()}
