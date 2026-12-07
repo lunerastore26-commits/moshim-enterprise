@@ -574,3 +574,7 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
  .mea-editorial .collection-filter-bar .filter-row{width:100%;gap:17px}
  .mea-editorial .clear-filter-btn{align-self:flex-end;margin-top:-2px}
 }
+
+
+/* Keep the Clear Filter action tucked to the far right without crowding labels. */
+.mea-editorial .clear-filter-btn{margin-left:auto;padding-left:12px;white-space:nowrap;flex-shrink:0}
