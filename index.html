@@ -7,7 +7,7 @@
 <title>MEA — Intimates, Considered</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=block" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=category-cover-4x5-1">
+<link rel="stylesheet" href="styles.css?v=colour-palette-footer-2">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
 <style id="mea-contact-overlay-style">
@@ -117,7 +117,7 @@
 <script src="mea-cloud.js?v=global-other-photos-2" defer></script><script>
 (function(){const map={approach:["meaOther-approach",".story-image"],campaign:["meaOther-campaign",".new-wave-image"],manifesto:["meaOther-manifesto",".manifesto-backdrop"],gift:["meaOther-gift",".gift-visual"]};function apply(){let data={};try{data=JSON.parse(localStorage.getItem("meaOtherPhotos")||"{}")||{}}catch(_){}Object.keys(map).forEach(key=>{const img=document.getElementById(map[key][0]);if(!img)return;const has=Object.prototype.hasOwnProperty.call(data,key),wrap=img.closest(map[key][1]);if(wrap)wrap.style.display=has&&!data[key]?"none":"";if(has&&data[key]){if(img.src!==data[key])img.src=data[key]}else if(!has){img.style.display="";}})}apply();window.addEventListener("mea:catalogue-ready",apply);window.addEventListener("mea:catalogue-updated",apply)})();
 </script>
-<script src="app.js?v=category-covers-1" defer></script>
+<script src="app.js?v=colour-palette-footer-2" defer></script>
 <script>
 (function(){
   function setupMeaTheme(){
