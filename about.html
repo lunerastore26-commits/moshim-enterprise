@@ -70,7 +70,7 @@
  const founderImage=document.getElementById("mea-founder-photo");
  const founderName=document.getElementById("mea-founder-name");
  const founderDescription=document.getElementById("mea-founder-description");
- function renderFounder(){let url="",name="",description="";try{url=localStorage.getItem("meaFounderPhoto")||"";name=localStorage.getItem("meaFounderName")||"";description=localStorage.getItem("meaFounderDescription")||""}catch(_){}if(founderSection){founderSection.style.display="grid";if(url)founderImage.src=url;if(name)founderName.textContent=name;if(description)founderDescription.textContent=description}}
+ function renderFounder(){let url="",name="",description="";try{url=localStorage.getItem("meaFounderPhoto")||"";name=localStorage.getItem("meaFounderName")||"";description=localStorage.getItem("meaFounderDescription")||""}catch(_){}if(founderSection){founderSection.style.display="grid";founderImage.style.display=url?"":"none";if(url)founderImage.src=url;if(name)founderName.textContent=name;if(description)founderDescription.textContent=description}}
  renderFounder();
  window.addEventListener("mea:catalogue-ready",renderFounder,{once:true});
  window.addEventListener("mea:catalogue-updated",renderFounder);
