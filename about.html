@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=nav-colour-3">
 </head>
-<body class="mea-editorial">
+<body class="mea-editorial mea-about-page">
 <div class="announcement"><span>THE ART OF FEELING GOOD</span><i>✳</i><span>DESIGNED FOR EVERY LAYER</span></div>
 <header class="site-header mea-header">
 <nav class="desktop-nav left-nav" aria-label="Main navigation">
@@ -30,6 +30,7 @@
 <p class="intro-copy">We believe what sits closest to you should make you feel most like yourself. MEA is a considered approach to intimates and everyday essentials — shaped around comfort, confidence and the freedom to be entirely you.</p>
 <a class="underlined-link" href="collection.html">DISCOVER THE EDIT <span>↗</span></a>
 </section>
+<section class="about-photo-edit" id="about-photo-edit" aria-label="MEA editorial photographs"><div class="about-photo-grid" id="about-photo-grid"></div></section>
 <section class="editorial-story story-dark" id="our-approach">
 <div class="story-image story-image-large"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=90" alt="MEA editorial campaign"></div>
 <div class="story-copy"><p class="micro-label">01 — OUR APPROACH</p><h2>Made to move<br>with <em>you.</em></h2><p>From the first layer to the last detail, every MEA piece begins with how it feels. Thoughtful shapes, soft-touch fabrics and considered support come together in pieces that move naturally with your day.</p><a class="light-link" href="collection.html">EXPLORE THE COLLECTION ↗</a></div>
@@ -57,5 +58,25 @@
 </footer>
 <script>
 (function(){var nav=document.querySelector('.desktop-nav'),menu=document.querySelector('.menu-toggle');if(menu&&nav){menu.addEventListener('click',function(){var open=nav.dataset.open==='yes';nav.dataset.open=open?'no':'yes';menu.setAttribute('aria-expanded',String(!open));});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(innerWidth<=700){nav.dataset.open='no';menu.setAttribute('aria-expanded','false');}});});}var header=document.querySelector('.mea-header');if(header){var sync=function(){header.classList.toggle('is-scrolled',window.scrollY>45);};sync();window.addEventListener('scroll',sync,{passive:true});}})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="mea-cloud.js?v=about-photos-1"></script>
+<script>
+(function(){
+ const host=document.getElementById("about-photo-grid");
+ function render(){
+  let data=null;try{data=JSON.parse(localStorage.getItem("meaAboutPhotos")||"null")}catch(_){}
+  const urls=data&&Array.isArray(data.images)?data.images.filter(Boolean).slice(0,2):[];
+  if(!host||!urls.length){if(host)host.closest(".about-photo-edit").style.display="none";return}
+  host.closest(".about-photo-edit").style.display="";
+  host.classList.toggle("two-photos",urls.length===2);
+  host.innerHTML=urls.map((url,i)=>'<figure class="about-photo"><img src="'+String(url).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" alt="MEA editorial photograph '+(i+1)+'" loading="lazy"></figure>').join("");
+ }
+ render();
+ window.addEventListener("mea:catalogue-ready",render,{once:true});
+ window.addEventListener("mea:catalogue-updated",render);
+})();
 </script>
 </body></html>
