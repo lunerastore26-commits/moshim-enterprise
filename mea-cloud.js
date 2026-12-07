@@ -1,8 +1,8 @@
-/* MEA catalogue sync + verified owner access. Uses the existing Firebase project and admin identity. */
+/* MEA catalogue sync + verified owner access. Uses MEA’s separate Firebase project. */
 (function(){
 "use strict";
-const cfg={apiKey:"AIzaSyDkd2oQTREh6JNs9Kh3Q8B-9DvPDk1sSzc",authDomain:"lunera-store.firebaseapp.com",projectId:"lunera-store",storageBucket:"lunera-store.firebasestorage.app",messagingSenderId:"758539336952",appId:"1:758539336952:web:fcea0182f0976804aa0f0d"};
-const ADMIN="lunerastore26@gmail.com",KEYS=["meaProducts","meaCategories","meaHeroSlides","meaFeaturedCategories","meaCategoryCovers","meaAboutPhotos","meaFounderPhoto","meaFounderName","meaFounderDescription","meaOtherPhotos"];
+const cfg={apiKey:"AIzaSyCuT_HxREF5tHOeLOZMgyxR-IIhAE0d5yM",authDomain:"mea-store-bymoshim.firebaseapp.com",projectId:"mea-store-bymoshim",storageBucket:"mea-store-bymoshim.firebasestorage.app",messagingSenderId:"541768353326",appId:"1:541768353326:web:2bf105783f95ba8e4701bf"};
+const ADMIN="meabymoshim@gmail.com",KEYS=["meaProducts","meaCategories","meaHeroSlides","meaFeaturedCategories","meaCategoryCovers","meaAboutPhotos","meaFounderPhoto","meaFounderName","meaFounderDescription","meaOtherPhotos"];
 let auth,db,admin=null,ready=false;
 function localSet(k,v){localStorage.setItem(k,JSON.stringify(v))}
 const OTHER_PHOTO_TARGETS={approach:["meaOther-approach",".story-image"],campaign:["meaOther-campaign",".new-wave-image"],manifesto:["meaOther-manifesto",".manifesto-backdrop"],commissionOne:["meaOther-commissionOne",".commission-images>div:nth-child(1)"],commissionTwo:["meaOther-commissionTwo",".commission-images>div:nth-child(2)"],gift:["meaOther-gift",".gift-visual"]};
