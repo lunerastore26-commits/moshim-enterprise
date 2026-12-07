@@ -28,7 +28,9 @@ function renderShopCategories(){
  const host=$("#shop-category-menu");if(!host)return;
  const list=Array.isArray(categories)?categories:[];
  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
- host.innerHTML=list.map(c=>'<a href="collection.html?category='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join("")||'<a href="collection.html">VIEW ALL PIECES</a>';
+ const all='<a class="shop-all-link" href="collection.html">ALL PIECES</a>';
+ const items=list.map(c=>'<a href="collection.html?category='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join("");
+ host.innerHTML=all+items;
 }
 function renderCategoryFilters(){
  renderShopCategories();
