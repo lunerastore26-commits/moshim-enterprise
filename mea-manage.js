@@ -56,6 +56,7 @@ function renderCategoryCovers(){
   const host=$("#categoryCoverPreview-"+i);if(!host)return;host.innerHTML="";
   const file=categoryCoverFiles[c],src=file?URL.createObjectURL(file):(categoryCovers[c]||"");
   if(src)host.appendChild(photoTile(src,"4x5",file?{"remove-category-cover-pending":c}:{"remove-category-cover":c},c+" category cover"));
+  const input=host.parentElement.querySelector("[data-category-cover]");if(input){input.addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!validImage(f)){e.target.value="";toast("Choose JPG, PNG or WebP under 10 MB.");return}categoryCoverFiles[c]=f;renderCategoryCovers()})}
  });
  status("#categoryCoverStatus","Upload a separate cover for each category shown on the homepage. Categories without a custom cover keep using their first product photo.");
 }
@@ -120,7 +121,6 @@ $("#saveFounderDetails")?.addEventListener("click",async()=>{const b=$("#saveFou
 $("#saveFounderPhoto")?.addEventListener("click",async()=>{const b=$("#saveFounderPhoto");b.disabled=true;try{await saveFounderPhoto()}catch(e){status("#founderPhotoStatus",e.message);toast(e.message)}finally{b.disabled=false}});
 $("#saveOtherPhotos")?.addEventListener("click",async()=>{const b=$("#saveOtherPhotos");b.disabled=true;try{await saveOtherPhotos()}catch(e){status("#otherPhotoStatus",e.message);toast(e.message)}finally{b.disabled=false}});
 $("#resetOtherPhotos")?.addEventListener("click",async()=>{try{await resetOtherPhotos()}catch(e){status("#otherPhotoStatus",e.message);toast(e.message)}});
-document.querySelectorAll("[data-category-cover]").forEach(input=>input.addEventListener("change",e=>{const c=e.target.dataset.categoryCover,file=e.target.files&&e.target.files[0];if(!file)return;if(!validImage(file)){e.target.value="";toast("Choose JPG, PNG or WebP under 10 MB.");return}categoryCoverFiles[c]=file;renderCategoryCovers()}));
 document.querySelectorAll("[data-other-photo]").forEach(input=>input.addEventListener("change",e=>{const key=e.target.dataset.otherPhoto,file=e.target.files&&e.target.files[0];if(!file)return;if(!validImage(file)){e.target.value="";toast("Choose JPG, PNG or WebP under 10 MB.");return}otherPhotoFiles[key]=file;renderOtherPhotos()}));
 $("#removeFounderPhoto")?.addEventListener("click",async()=>{if(!confirm("Remove the founder photo from the About page?"))return;const b=$("#removeFounderPhoto");b.disabled=true;try{await removeFounderPhoto()}catch(e){status("#founderPhotoStatus",e.message);toast(e.message)}finally{b.disabled=false}});
 window.addEventListener("mea:catalogue-updated",()=>{load();renderCats();renderHero();renderProducts();renderAboutPhotos();renderFounderPhoto();renderFounderDetails();renderOtherPhotos()});
