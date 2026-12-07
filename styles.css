@@ -622,3 +622,28 @@ body.mea-editorial{font-family:var(--mea-sans);font-synthesis:none;-webkit-font-
 .mea-founder-portrait figcaption{padding-top:9px;color:#888;font:9px/1.5 var(--mea-sans)}
 .mea-founder-portrait figcaption a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:700px){.mea-founder-copy .mea-founder-description{font-size:11px;line-height:1.75}.mea-founder-copy .mea-founder-description .mea-promise-line{font-size:15px}}
+
+
+/* Homepage category covers: consistent portrait 4:5 ratio for every current and future category. */
+.mea-editorial .category-track .category-tile,
+.mea-editorial .category-track .category-tile-wide,
+.mea-editorial .category-track .category-tile-tall{
+  width:min(38vw,460px);
+  height:auto;
+  aspect-ratio:4 / 5;
+}
+.mea-editorial .category-track .category-tile img{
+  width:100%;
+  height:100%;
+  aspect-ratio:4 / 5;
+  object-fit:cover;
+}
+@media(max-width:700px){
+  .mea-editorial .category-track .category-tile,
+  .mea-editorial .category-track .category-tile-wide,
+  .mea-editorial .category-track .category-tile-tall{
+    width:min(100%,420px);
+    height:auto;
+    aspect-ratio:4 / 5;
+  }
+}
