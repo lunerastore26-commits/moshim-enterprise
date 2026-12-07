@@ -102,7 +102,7 @@ const nav=$(".desktop-nav"),menu=$(".menu-toggle");
 menu?.addEventListener("click",()=>{const open=nav?.dataset.open==="yes";if(nav)nav.dataset.open=open?"no":"yes";menu.setAttribute("aria-expanded",String(!open))});
 nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{if(innerWidth<=700){nav.dataset.open="no";menu?.setAttribute("aria-expanded","false")}}));
 /* Hero collage transitions */
-let let heroSlides=readMEA('meaHeroSlides',null);
+let heroSlides=readMEA('meaHeroSlides',null);
 function applyHeroMedia(media){
  const img=$("#meaHeroImage"),video=$("#meaHeroVideo");
  if(!img||!video)return;
