@@ -11,6 +11,7 @@ const defaultProducts = [
 const readMEA=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||"null");return v??fallback}catch(_){return fallback}};
 let products=readMEA("meaProducts",defaultProducts);
 let categories=readMEA("meaCategories",["Bras","Panties","Lingerie Sets"]);
+let featuredCategories=readMEA("meaFeaturedCategories",categories.slice(0,3));
 if(!Array.isArray(products)||!products.length)products=defaultProducts;
 if(!Array.isArray(categories)||!categories.length)categories=["Bras","Panties","Lingerie Sets"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -30,8 +31,24 @@ function renderCategoryFilters(){
  host.dataset.meaCategories=signature;
  host.innerHTML='<button class="filter-chip active" data-filter="All">ALL PIECES</button>'+categories.map(c=>'<button class="filter-chip" data-filter="'+String(c).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+String(c).toUpperCase().replace(/&/g,"&amp;")+'</button>').join("");
 }
+function renderFeaturedCategories(){
+ const host=$("#featured-category-track");if(!host)return;
+ const chosen=(Array.isArray(featuredCategories)?featuredCategories:[]).filter(c=>categories.includes(c));
+ const fallback=[
+ "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1200&q=90",
+ "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=90",
+ "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1200&q=90"
+ ];
+ host.innerHTML=chosen.map((c,i)=>{
+  const p=products.find(x=>x.category===c&&(x.image||(x.images&&x.images[0])));
+  const src=p?(p.image||(p.images&&p.images[0])):fallback[i%fallback.length];
+  const safe=String(c).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  return '<a class="category-tile" href="collection.html?category='+encodeURIComponent(c)+'"><img src="'+src+'" alt="'+safe+' collection" loading="lazy"><span class="category-name">'+safe.toUpperCase()+'</span><span class="category-explore">EXPLORE ↗</span></a>';
+ }).join("")||'<p class="no-products">Explore the MEA collection soon.</p>';
+}
 function renderProducts(){
  renderCategoryFilters();
+ renderFeaturedCategories();
  const grid=$("#product-grid");if(!grid)return;
  const search=$("#search-input"),term=search?search.value.trim().toLowerCase():"";
  const filters=$("#filters");
@@ -121,6 +138,7 @@ window.addEventListener("mea:catalogue-updated",event=>{
  const d=event.detail||{};
  if(Array.isArray(d.meaProducts)){products=d.meaProducts;localStorage.setItem("meaProducts",JSON.stringify(products));}
  if(Array.isArray(d.meaCategories)){categories=d.meaCategories;localStorage.setItem("meaCategories",JSON.stringify(categories));if(!categories.includes(activeFilter))activeFilter="All";}
+ if(Array.isArray(d.meaFeaturedCategories)){featuredCategories=d.meaFeaturedCategories;localStorage.setItem("meaFeaturedCategories",JSON.stringify(featuredCategories));}
  if(d.meaHeroSlides){heroSlides=d.meaHeroSlides;localStorage.setItem("meaHeroSlides",JSON.stringify(heroSlides));applyHeroMedia(heroSlides);}
  renderProducts();renderBag();
 });
