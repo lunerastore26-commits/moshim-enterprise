@@ -539,3 +539,13 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
  .mea-editorial.collection-page-body .mea-header .desktop-nav[data-open="yes"],
  .mea-editorial.collection-page-body .mea-header .desktop-nav[data-open="yes"] a{color:#111}
 }
+
+/* Collection page starts on a light surface, so keep its top navigation text dark. */
+.mea-editorial.collection-page-body .site-header.mea-header:not(.is-scrolled){color:#000}
+.mea-editorial.collection-page-body .mea-header:not(.is-scrolled) .desktop-nav,
+.mea-editorial.collection-page-body .mea-header:not(.is-scrolled) .desktop-nav a,
+.mea-editorial.collection-page-body .mea-header:not(.is-scrolled) .header-text-link,
+.mea-editorial.collection-page-body .mea-header:not(.is-scrolled) .icon-btn,
+.mea-editorial.collection-page-body .mea-header:not(.is-scrolled) .menu-toggle,
+.mea-editorial.collection-page-body .mea-header:not(.is-scrolled) .currency-select,
+.mea-editorial.collection-page-body .mea-header:not(.is-scrolled) .mea-wordmark{color:#000}
