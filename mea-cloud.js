@@ -6,11 +6,12 @@ const ADMIN="lunerastore26@gmail.com",KEYS=["meaProducts","meaCategories","meaHe
 let auth,db,admin=null,ready=false;
 function localSet(k,v){localStorage.setItem(k,JSON.stringify(v))}
 async function read(){
- if(!db)return;
- try{const s=await db.collection("site").doc("catalogue").get();if(!s.exists)return;const d=s.data()||{};let changed=false;
+ if(!db){window.dispatchEvent(new CustomEvent("mea:catalogue-ready"));return;}
+ try{const s=await db.collection("site").doc("catalogue").get();if(s.exists){const d=s.data()||{};let changed=false;
  KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(d,k)){const v=JSON.stringify(d[k]);if(localStorage.getItem(k)!==v){localStorage.setItem(k,v);changed=true}}});
  if(changed)window.dispatchEvent(new CustomEvent("mea:catalogue-updated",{detail:d}));
- }catch(e){console.warn("MEA catalogue sync:",e.message||e)}
+ }}catch(e){console.warn("MEA catalogue sync:",e.message||e)}
+ finally{window.dispatchEvent(new CustomEvent("mea:catalogue-ready"))}
 }
 const api={
  get admin(){return admin},
