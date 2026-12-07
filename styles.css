@@ -593,3 +593,14 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 .about-photo{margin:0;aspect-ratio:4/5;overflow:hidden;background:#e8e3dd}
 .about-photo img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:700px){.about-photo-edit{padding:44px 5vw}.about-photo-grid.two-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+
+
+/* MEA founder portrait — editable from the owner studio */
+.mea-founder-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,38%);align-items:center;gap:8vw;padding:110px 10vw;background:#f7f5f1;color:#111}
+.mea-founder-copy{max-width:520px}
+.mea-founder-copy h2{font:500 clamp(42px,6vw,76px)/.98 var(--mea-sans);letter-spacing:-.07em;margin:18px 0 22px}
+.mea-founder-copy h2 em{font:italic 400 1em var(--mea-serif)}
+.mea-founder-copy>p:last-child{max-width:390px;color:#777;font:14px/1.9 var(--mea-sans)}
+.mea-founder-portrait{margin:0;aspect-ratio:4/5;overflow:hidden;background:#e8e3dd}
+.mea-founder-portrait img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.mea-founder-section{grid-template-columns:minmax(0,1fr) minmax(0,48%);gap:6vw;padding:70px 6vw}.mea-founder-copy h2{font-size:clamp(32px,8vw,48px)}.mea-founder-copy>p:last-child{font-size:11px;line-height:1.7}}
