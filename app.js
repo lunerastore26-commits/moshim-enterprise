@@ -24,7 +24,14 @@ let activeProduct=null,bag=[];
 try{bag=JSON.parse(localStorage.getItem("moshimBag")||"[]")}catch{bag=[]}
 function money(n){return symbols[currency]+(n*rates[currency]).toLocaleString(currency==="INR"?"en-IN":"en-US",{minimumFractionDigits:currency==="INR"?0:2,maximumFractionDigits:currency==="INR"?0:2})}
 function toast(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window.meaToastTimer);window.meaToastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
+function renderShopCategories(){
+ const host=$("#shop-category-menu");if(!host)return;
+ const list=Array.isArray(categories)?categories:[];
+ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+ host.innerHTML=list.map(c=>'<a href="collection.html?category='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join("")||'<a href="collection.html">VIEW ALL PIECES</a>';
+}
 function renderCategoryFilters(){
+ renderShopCategories();
  const host=$("#filters");if(!host)return;
  const signature=JSON.stringify(categories);
  if(host.dataset.meaCategories===signature)return;
