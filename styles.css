@@ -508,3 +508,34 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 /* Remove the extra gap beneath the fixed navigation after scrolling */
 .mea-editorial:has(.mea-header.is-scrolled) .mea-hero{margin-top:70px}
 @media(max-width:700px){.mea-editorial:has(.mea-header.is-scrolled) .mea-hero{margin-top:62px}}
+
+/* Keep the storefront navigation identical on every customer-facing page */
+.mea-editorial.collection-page-body .site-header.mea-header{
+  top:27px;background:transparent;color:#fff;border-color:#ffffff40;
+  backdrop-filter:none;transition:background .35s,color .35s,top .35s,border-color .35s;
+}
+.mea-editorial.collection-page-body .mea-header .desktop-nav,
+.mea-editorial.collection-page-body .mea-header .desktop-nav a,
+.mea-editorial.collection-page-body .mea-header .header-text-link,
+.mea-editorial.collection-page-body .mea-header .icon-btn,
+.mea-editorial.collection-page-body .mea-header .menu-toggle,
+.mea-editorial.collection-page-body .mea-header .currency-select,
+.mea-editorial.collection-page-body .mea-header .mea-wordmark{color:#fff}
+.mea-editorial.collection-page-body .site-header.mea-header.is-scrolled{
+  top:0;background:#fffffff2;color:#000;border-color:#00000012;backdrop-filter:blur(12px);
+}
+.mea-editorial.collection-page-body .mea-header.is-scrolled .desktop-nav,
+.mea-editorial.collection-page-body .mea-header.is-scrolled .desktop-nav a,
+.mea-editorial.collection-page-body .mea-header.is-scrolled .header-text-link,
+.mea-editorial.collection-page-body .mea-header.is-scrolled .icon-btn,
+.mea-editorial.collection-page-body .mea-header.is-scrolled .menu-toggle,
+.mea-editorial.collection-page-body .mea-header.is-scrolled .currency-select,
+.mea-editorial.collection-page-body .mea-header.is-scrolled .icon-btn span,
+.mea-editorial.collection-page-body .mea-header.is-scrolled .mea-wordmark{color:#000}
+@media(max-width:700px){
+ .mea-editorial.collection-page-body .site-header.mea-header{top:27px}
+ .mea-editorial.collection-page-body .site-header.mea-header.is-scrolled{top:0}
+ .mea-editorial.collection-page-body .mea-header .desktop-nav[data-open="yes"]{background:#fff}
+ .mea-editorial.collection-page-body .mea-header .desktop-nav[data-open="yes"],
+ .mea-editorial.collection-page-body .mea-header .desktop-nav[data-open="yes"] a{color:#111}
+}
