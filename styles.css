@@ -578,3 +578,18 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 
 /* Keep the Clear Filter action tucked to the far right without crowding labels. */
 .mea-editorial .clear-filter-btn{margin-left:auto;padding-left:12px;white-space:nowrap;flex-shrink:0}
+
+
+/* MEA about photo layout and consistent portrait product framing */
+.mea-editorial .product-image{aspect-ratio:4/5}
+.mea-about-page .story-image,
+.mea-about-page .new-wave-image{height:auto;min-height:0;aspect-ratio:4/5;overflow:hidden}
+.mea-about-page .story-image img,
+.mea-about-page .new-wave-image img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.mea-about-page .manifesto-backdrop img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.about-photo-edit{padding:70px 6vw;background:#f7f5f1}
+.about-photo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1100px;margin:0 auto}
+.about-photo-grid.two-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-photo{margin:0;aspect-ratio:4/5;overflow:hidden;background:#e8e3dd}
+.about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:700px){.about-photo-edit{padding:44px 5vw}.about-photo-grid.two-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
