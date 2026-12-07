@@ -559,3 +559,18 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 .mea-editorial .site-header.mea-header:not(.is-scrolled) .currency-select,
 .mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-wordmark{color:#000!important}
 .mea-editorial .site-header.mea-header:not(.is-scrolled) .icon-btn span{color:#fff!important}
+
+
+/* Collection filters: keep reset action beside the filter choices. */
+.mea-editorial .collection-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 22px}
+.mea-editorial .collection-filter-bar .filter-row{margin:0;flex:1;min-width:0}
+.mea-editorial .clear-filter-btn{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;padding:8px 0;border:0;border-bottom:1px solid #b7b7b7;background:transparent;color:#555;font:600 8px var(--mea-sans);letter-spacing:.15em;transition:color .2s,border-color .2s}
+.mea-editorial .clear-filter-btn span{font-size:13px;line-height:1;transition:transform .2s}
+.mea-editorial .clear-filter-btn:hover,.mea-editorial .clear-filter-btn:focus-visible{color:#000;border-color:#000}
+.mea-editorial .clear-filter-btn:hover span{transform:translate(2px,-2px)}
+.mea-editorial .clear-filter-btn:focus-visible{outline:1px solid #000;outline-offset:5px}
+@media(max-width:640px){
+ .mea-editorial .collection-filter-bar{align-items:flex-start;gap:12px;flex-direction:column}
+ .mea-editorial .collection-filter-bar .filter-row{width:100%;gap:17px}
+ .mea-editorial .clear-filter-btn{align-self:flex-end;margin-top:-2px}
+}
