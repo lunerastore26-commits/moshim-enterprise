@@ -20,7 +20,7 @@ const symbols={INR:"₹",USD:"$",GBP:"£",EUR:"€"};
 let currency=localStorage.getItem("meaCurrency")||"INR";if(!symbols[currency])currency="INR";
 const requestedCategory=new URLSearchParams(location.search).get("category");
 let activeFilter=categories.includes(requestedCategory)?requestedCategory:"All";
-let activeProduct=null,bag=[];
+let activeProduct=null,bag=[],productAutoScrollTimer=null;
 try{bag=JSON.parse(localStorage.getItem("moshimBag")||"[]")}catch{bag=[]}
 function money(n){return symbols[currency]+(n*rates[currency]).toLocaleString(currency==="INR"?"en-IN":"en-US",{minimumFractionDigits:currency==="INR"?0:2,maximumFractionDigits:currency==="INR"?0:2})}
 function toast(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window.meaToastTimer);window.meaToastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
@@ -64,6 +64,19 @@ function renderProducts(){
  if(filters)filters.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));
  const list=products.filter(p=>(activeFilter==="All"||p.category===activeFilter)&&(!term||p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term)));
  grid.innerHTML=list.map(p=>'<article class="product-card"><div class="product-image" data-open="'+p.id+'"><img loading="lazy" src="'+(p.image||(p.images&&p.images[0])||"")+'" alt="'+p.name+'"><span class="product-tag">'+p.tag+'</span><button class="quick-view" data-open="'+p.id+'">QUICK VIEW +</button></div><div class="product-meta"><h3>'+p.name+'</h3><p>'+p.category+' · '+p.color+'</p><div class="product-price">'+(p.oldPrice?'<del>'+money(p.oldPrice)+'</del>':'')+money(p.price)+'</div></div></article>').join("")||'<p class="no-products">No pieces found. Try another search.</p>';
+ clearInterval(productAutoScrollTimer);
+ if(list.length>1){
+  productAutoScrollTimer=window.setInterval(()=>{
+   if(document.hidden||grid.matches(":hover")||grid.contains(document.activeElement))return;
+   const first=grid.querySelector(".product-card");
+   if(!first||grid.scrollWidth<=grid.clientWidth+4)return;
+   const gap=parseFloat(getComputedStyle(grid).columnGap||getComputedStyle(grid).gap)||0;
+   const step=first.getBoundingClientRect().width+gap;
+   const max=grid.scrollWidth-grid.clientWidth;
+   if(grid.scrollLeft>=max-4)grid.scrollTo({left:0,behavior:"smooth"});
+   else grid.scrollBy({left:step,top:0,behavior:"smooth"});
+  },3000);
+ }
 }
 function openQuick(id){activeProduct=products.find(p=>p.id===id);if(!activeProduct)return;
  const image=$("#quick-image"),name=$("#quick-name"),price=$("#quick-price"),desc=$("#quick-description"),size=$("#quick-size"),modal=$("#quick-modal");
