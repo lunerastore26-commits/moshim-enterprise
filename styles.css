@@ -72,7 +72,7 @@ body.mea-editorial{background:var(--mea-white);color:var(--mea-black);font-famil
 .nav-dropdown{position:relative}.nav-dropdown>a span{font-size:13px;margin-left:3px}
 .nav-dropdown-menu{position:absolute;top:100%;left:-18px;min-width:155px;padding:17px 18px;background:#fff;display:flex;flex-direction:column;gap:14px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s;box-shadow:0 12px 30px #0000000b}
 .nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
-.nav-dropdown-menu a{font:500 9px var(--mea-sans);letter-spacing:.12em;color:#000!important}.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus{color:#000!important;opacity:.65}
+.mea-editorial:not(.collection-page-body) .nav-dropdown-menu a{color:#000!important}.mea-editorial:not(.collection-page-body) .nav-dropdown-menu a:hover,.mea-editorial:not(.collection-page-body) .nav-dropdown-menu a:focus{color:#000!important;opacity:.65}
 .mea-editorial .search-panel{top:97px;background:#fff;color:#000;border-bottom:1px solid #ddd;padding:20px 4vw}
 .mea-editorial .search-panel input{font:24px var(--mea-serif);color:#000}
 .mea-editorial .search-panel button{color:#000}
