@@ -604,3 +604,9 @@ body.collection-page-body .mea-header .desktop-nav,body.collection-page-body .me
 .mea-founder-portrait{margin:0;aspect-ratio:4/5;overflow:hidden;background:#e8e3dd}
 .mea-founder-portrait img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:700px){.mea-founder-section{grid-template-columns:minmax(0,1fr) minmax(0,48%);gap:6vw;padding:70px 6vw}.mea-founder-copy h2{font-size:clamp(32px,8vw,48px)}.mea-founder-copy>p:last-child{font-size:11px;line-height:1.7}}
+
+
+/* MEA typography lock: prevent fallback-font swaps and browser text autosizing. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.mea-editorial{font-family:var(--mea-sans);font-synthesis:none;-webkit-font-smoothing:antialiased}
+.mea-editorial :where(h1,h2,h3,p,a,button,input,select,textarea,strong,b,small,span){font-synthesis:none}
