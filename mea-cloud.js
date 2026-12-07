@@ -5,6 +5,21 @@ const cfg={apiKey:"AIzaSyDkd2oQTREh6JNs9Kh3Q8B-9DvPDk1sSzc",authDomain:"lunera-s
 const ADMIN="lunerastore26@gmail.com",KEYS=["meaProducts","meaCategories","meaHeroSlides","meaFeaturedCategories","meaCategoryCovers","meaAboutPhotos","meaFounderPhoto","meaFounderName","meaFounderDescription","meaOtherPhotos"];
 let auth,db,admin=null,ready=false;
 function localSet(k,v){localStorage.setItem(k,JSON.stringify(v))}
+const OTHER_PHOTO_TARGETS={approach:["meaOther-approach",".story-image"],campaign:["meaOther-campaign",".new-wave-image"],manifesto:["meaOther-manifesto",".manifesto-backdrop"],commissionOne:["meaOther-commissionOne",".commission-images>div:nth-child(1)"],commissionTwo:["meaOther-commissionTwo",".commission-images>div:nth-child(2)"],gift:["meaOther-gift",".gift-visual"]};
+function applyOtherPhotos(){
+ let data={};try{data=JSON.parse(localStorage.getItem("meaOtherPhotos")||"{}")||{}}catch(_){}
+ Object.keys(OTHER_PHOTO_TARGETS).forEach(key=>{
+  const target=OTHER_PHOTO_TARGETS[key],img=document.getElementById(target[0]);if(!img)return;
+  const has=Object.prototype.hasOwnProperty.call(data,key),wrap=img.closest(target[1]);
+  if(wrap)wrap.style.display=has&&!data[key]?"none":"";
+  if(has&&data[key]){if(img.getAttribute("src")!==data[key])img.src=data[key]}
+  else if(!has)img.style.display="";
+ });
+}
+applyOtherPhotos();
+window.addEventListener("mea:catalogue-ready",applyOtherPhotos);
+window.addEventListener("mea:catalogue-updated",applyOtherPhotos);
+
 async function read(){
  if(!db){window.dispatchEvent(new CustomEvent("mea:catalogue-ready"));return;}
  try{const s=await db.collection("site").doc("catalogue").get();if(s.exists){const d=s.data()||{};let changed=false;
