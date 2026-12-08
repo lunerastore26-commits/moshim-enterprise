@@ -916,3 +916,37 @@ body.product-detail-page-body .detail-colour-option .colour-dot{
 body.product-detail-page-body .detail-colour-option.active .colour-dot{
  border:1px solid rgba(0,0,0,.2);box-shadow:none
 }
+
+
+/* Animated black colour selector bar */
+body.product-detail-page-body .detail-colours{
+ background:#050505;color:#fff;padding:17px 18px 19px;margin:22px 0 30px;
+ border:1px solid #252525;display:block;
+ animation:meaColourBarIn .55s cubic-bezier(.2,.75,.25,1) both
+}
+body.product-detail-page-body .detail-colours .detail-option-heading{
+ justify-content:flex-start;gap:12px;margin:0 0 14px
+}
+body.product-detail-page-body .detail-colours .detail-option-heading label,
+body.product-detail-page-body .detail-colours #detail-colour-label{
+ color:#fff!important;font:500 10px var(--mea-sans,"Manrope",Arial,sans-serif);
+ letter-spacing:.12em;text-transform:uppercase
+}
+body.product-detail-page-body .detail-colour-options{gap:14px}
+body.product-detail-page-body .detail-colour-option{
+ background:transparent;border-color:transparent;color:#fff;
+ animation:meaSwatchIn .35s ease both
+}
+body.product-detail-page-body .detail-colour-option:nth-child(2){animation-delay:.04s}
+body.product-detail-page-body .detail-colour-option:nth-child(3){animation-delay:.08s}
+body.product-detail-page-body .detail-colour-option:nth-child(4){animation-delay:.12s}
+body.product-detail-page-body .detail-colour-option:nth-child(5){animation-delay:.16s}
+body.product-detail-page-body .detail-colour-option.active{border-color:#fff}
+body.product-detail-page-body .detail-colour-option .colour-dot{border:1px solid rgba(255,255,255,.45)}
+body.product-detail-page-body .detail-colour-option:hover{transform:scale(1.14)}
+@keyframes meaColourBarIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes meaSwatchIn{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ body.product-detail-page-body .detail-colours,
+ body.product-detail-page-body .detail-colour-option{animation:none;transition:none}
+}
