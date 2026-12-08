@@ -1,3 +1,12 @@
+/* Shared MEA navbar scroll animation — initialize before page features. */
+(function(){
+ const update=()=>document.querySelectorAll(".site-header.mea-header").forEach(header=>header.classList.toggle("is-scrolled",window.scrollY>45));
+ update();
+ window.addEventListener("scroll",update,{passive:true});
+ window.addEventListener("pageshow",update);
+ window.addEventListener("resize",update);
+})();
+
 const defaultProducts = [
  {id:1,name:"The Sculpt Bra",category:"Bras",price:1499,oldPrice:1899,tag:"BESTSELLER",color:"Midnight wine",sizes:["32B","34B","36B","34C","36C"],image:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85",description:"A considered everyday silhouette with a smooth finish and a supportive feel."},
  {id:2,name:"Soft Form Bralette",category:"Bras",price:1199,tag:"EVERYDAY",color:"Soft rose",sizes:["XS","S","M","L","XL"],image:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85",description:"A relaxed essential made for easy layering and all-day comfort."},
@@ -187,8 +196,7 @@ setCurrency(currency);renderProducts();renderProductDetail();renderBag();
  gsap.utils.toArray(".mea-intro > *, .collectibles-heading, .category-heading, .story-copy > *, .new-wave-caption > *, .commission-copy > *, .gifting-copy > *, .newsletter-section > *, .footer-columns > *").forEach(el=>gsap.from(el,{y:28,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
  gsap.utils.toArray(".story-image img,.new-wave-image img,.gift-visual img").forEach(img=>gsap.fromTo(img,{scale:1.08},{scale:1,ease:"none",scrollTrigger:{trigger:img,start:"top bottom",end:"bottom top",scrub:1}}));
 })();
-/* Header contrast follows the page background while remaining persistent. */
-(function(){const header=$(".mea-header");if(!header)return;const sync=()=>header.classList.toggle("is-scrolled",window.scrollY>45);sync();window.addEventListener("scroll",sync,{passive:true})})();
+
 
 
 /* Scroll palette trigger (kept in sync with the page-level fallback). */
