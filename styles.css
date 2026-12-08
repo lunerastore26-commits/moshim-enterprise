@@ -741,13 +741,15 @@ body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled 
 }
 
 
-/* Product detail navigation matches the collection/categories page exactly. */
+/* Product detail navigation: preserve contrast and mirror the collection page's smooth scroll motion. */
 body.product-detail-page-body .site-header.mea-header{
   top:27px!important;
   background:transparent!important;
   color:#000!important;
   border-bottom:1px solid #ffffff40!important;
   backdrop-filter:none!important;
+  transition:top .35s ease,background .35s ease,color .35s ease,border-color .35s ease,backdrop-filter .35s ease!important;
+  will-change:top,background-color;
 }
 body.product-detail-page-body .mea-header .desktop-nav,
 body.product-detail-page-body .mea-header .desktop-nav a,
@@ -757,6 +759,7 @@ body.product-detail-page-body .mea-header .menu-toggle,
 body.product-detail-page-body .mea-header .currency-select,
 body.product-detail-page-body .mea-header .mea-wordmark{
   color:#000!important;
+  transition:color .35s ease!important;
 }
 body.product-detail-page-body .site-header.mea-header.is-scrolled{
   top:0!important;
