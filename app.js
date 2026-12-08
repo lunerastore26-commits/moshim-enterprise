@@ -176,7 +176,29 @@ function renderProductDetail(){
 }
 function closeQuick(){const m=$("#quick-modal");if(m){m.classList.remove("open");m.setAttribute("aria-hidden","true")}}
 function saveBag(){localStorage.setItem("moshimBag",JSON.stringify(bag));renderBag()}
-function addToBag(product,size,color,quantity){if(!product||!size)return;const found=bag.find(x=>x.id===product.id&&x.size===size&&(x.color||"")===(color||""));if(found)found.qty+=Math.max(1,Number(quantity)||1);else bag.push({id:product.id,size,color:color||product.color||"",qty:Math.max(1,Number(quantity)||1)});saveBag();closeQuick();toast(product.name+" added to your bag")}
+function ensureBagDrawer(){
+ if($("#bag-drawer"))return;
+ const wrap=document.createElement("div");
+ wrap.innerHTML='<div class="drawer-backdrop" id="drawer-backdrop"></div><aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><div><h2>Shopping Bag <span id="drawer-count">(0)</span></h2></div><button class="close-drawer" aria-label="Close bag">×</button></div><div class="bag-items" id="bag-items"><p class="empty-bag">Your bag is waiting for something lovely.</p></div><div class="bag-summary"><div><span>Subtotal</span><strong id="bag-subtotal">₹0</strong></div><small>Shipping and taxes calculated at checkout.</small><button class="checkout-btn" id="checkout-btn">VIEW SHOPPING BAG</button><a class="bag-checkout-link" href="checkout.html">Go to checkout</a></div></aside>';
+ while(wrap.firstChild)document.body.appendChild(wrap.firstChild);
+ $("#drawer-backdrop")?.addEventListener("click",closeBag);
+ $(".close-drawer")?.addEventListener("click",closeBag);
+ $("#checkout-btn")?.addEventListener("click",()=>{if(!bag.length){toast("Your bag is empty.");return}localStorage.removeItem("meaBuyNow");location.href="checkout.html"});
+ $("#bag-items")?.addEventListener("click",handleBagItemAction);
+}
+function handleBagItemAction(e){
+ const q=e.target.closest("[data-qty-change]");
+ if(q){const item=bag.find(x=>x.id===Number(q.dataset.id)&&x.size===q.dataset.size&&(x.color||"")===q.dataset.color);if(item){item.qty=Math.max(1,Math.min(20,item.qty+Number(q.dataset.qtyChange)));saveBag()}return}
+ const b=e.target.closest("[data-remove]");if(!b)return;
+ bag=bag.filter(x=>!(x.id===Number(b.dataset.remove)&&x.size===b.dataset.size&&(x.color||"")===b.dataset.color));saveBag();
+}
+function addToBag(product,size,color,quantity){
+ if(!product||!size)return;
+ const found=bag.find(x=>x.id===product.id&&x.size===size&&(x.color||"")===(color||""));
+ if(found)found.qty+=Math.max(1,Number(quantity)||1);
+ else bag.push({id:product.id,size,color:color||product.color||"",qty:Math.max(1,Number(quantity)||1)});
+ saveBag();closeQuick();openBag();
+}
 function renderBag(){
  const count=bag.reduce((n,x)=>n+(x.qty||0),0),total=bag.reduce((n,x)=>{const p=products.find(y=>y.id===x.id);return n+(p?p.price*x.qty:0)},0);
  const bc=$("#bag-count"),dc=$("#drawer-count"),sub=$("#bag-subtotal"),items=$("#bag-items");
@@ -190,9 +212,9 @@ $("#filters")?.addEventListener("click",e=>{const btn=e.target.closest("[data-fi
 $("#clear-filter")?.addEventListener("click",e=>{if($(".collection-page-main")){e.preventDefault();activeFilter="All";renderProducts();}});
 const productGrid=$("#product-grid");
 const quickAdd=$("#quick-add");if(quickAdd)quickAdd.addEventListener("click",()=>{const size=$("#quick-size")?.value;if(!size){toast("Please choose a size first");return}addToBag(activeProduct,size)});
-$(".bag-toggle")?.addEventListener("click",openBag);$(".close-drawer")?.addEventListener("click",closeBag);$("#drawer-backdrop")?.addEventListener("click",closeBag);$(".quick-close")?.addEventListener("click",closeQuick);
+ensureBagDrawer();$(".bag-toggle")?.addEventListener("click",openBag);$(".close-drawer")?.addEventListener("click",closeBag);$("#drawer-backdrop")?.addEventListener("click",closeBag);$(".quick-close")?.addEventListener("click",closeQuick);
 $("#quick-modal")?.addEventListener("click",e=>{if(e.target.id==="quick-modal")closeQuick()});
-$("#bag-items")?.addEventListener("click",e=>{const q=e.target.closest("[data-qty-change]");if(q){const item=bag.find(x=>x.id===Number(q.dataset.id)&&x.size===q.dataset.size&&(x.color||"")===q.dataset.color);if(item){item.qty=Math.max(1,Math.min(20,item.qty+Number(q.dataset.qtyChange)));saveBag()}return}const b=e.target.closest("[data-remove]");if(!b)return;bag=bag.filter(x=>!(x.id===Number(b.dataset.remove)&&x.size===b.dataset.size&&(x.color||"")===b.dataset.color));saveBag()});
+$("#bag-items")?.addEventListener("click",handleBagItemAction);
 $("#checkout-btn")?.addEventListener("click",()=>{if(!bag.length){toast("Your bag is empty.");return}localStorage.removeItem("meaBuyNow");location.href="checkout.html"});
 $(".search-toggle")?.addEventListener("click",()=>{$("#search-panel")?.classList.toggle("open");$("#search-input")?.focus()});
 $("#search-close")?.addEventListener("click",()=>{$("#search-panel")?.classList.remove("open");if($("#search-input"))$("#search-input").value="";renderProducts()});
