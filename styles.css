@@ -739,3 +739,49 @@ body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled 
  }
  body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav[data-open="yes"] a:after{background:#111!important}
 }
+
+
+/* Product detail navigation matches the collection/categories page exactly. */
+body.product-detail-page-body .site-header.mea-header{
+  top:27px!important;
+  background:transparent!important;
+  color:#000!important;
+  border-bottom:1px solid #ffffff40!important;
+  backdrop-filter:none!important;
+}
+body.product-detail-page-body .mea-header .desktop-nav,
+body.product-detail-page-body .mea-header .desktop-nav a,
+body.product-detail-page-body .mea-header .header-text-link,
+body.product-detail-page-body .mea-header .icon-btn,
+body.product-detail-page-body .mea-header .menu-toggle,
+body.product-detail-page-body .mea-header .currency-select,
+body.product-detail-page-body .mea-header .mea-wordmark{
+  color:#000!important;
+}
+body.product-detail-page-body .site-header.mea-header.is-scrolled{
+  top:0!important;
+  background:#fffffff2!important;
+  color:#000!important;
+  border-bottom:1px solid #00000012!important;
+  backdrop-filter:blur(12px)!important;
+}
+body.product-detail-page-body .mea-header.is-scrolled .desktop-nav,
+body.product-detail-page-body .mea-header.is-scrolled .desktop-nav a,
+body.product-detail-page-body .mea-header.is-scrolled .header-text-link,
+body.product-detail-page-body .mea-header.is-scrolled .icon-btn,
+body.product-detail-page-body .mea-header.is-scrolled .menu-toggle,
+body.product-detail-page-body .mea-header.is-scrolled .currency-select,
+body.product-detail-page-body .mea-header.is-scrolled .icon-btn span,
+body.product-detail-page-body .mea-header.is-scrolled .mea-wordmark{
+  color:#000!important;
+}
+body.product-detail-page-body .mea-header .icon-btn span{color:#fff!important}
+body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"]{
+  background:#fff!important;
+  box-shadow:0 14px 25px #0002;
+}
+body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"],
+body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"] a{
+  color:#111!important;
+}
+body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"] a:after{background:#111!important}
