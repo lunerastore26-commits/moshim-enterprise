@@ -846,3 +846,55 @@ body.product-detail-page-body .detail-lightbox-count{
  body.product-detail-page-body .detail-lightbox-next{right:8px}
  body.product-detail-page-body .detail-lightbox button{width:36px;height:36px;font-size:25px}
 }
+
+
+/* MEA shopping bag drawer — left-side slide-in */
+.drawer-backdrop{z-index:1000!important;background:rgba(0,0,0,.48)!important}
+.bag-drawer{
+ left:0!important;right:auto!important;top:0!important;height:100dvh!important;
+ width:min(460px,100vw)!important;padding:30px 30px 24px!important;
+ background:#050505!important;color:#fff!important;
+ border-right:1px solid rgba(255,255,255,.14);
+ transform:translateX(-105%)!important;
+ transition:transform .38s cubic-bezier(.22,.75,.25,1)!important;
+ z-index:1001!important;box-shadow:18px 0 55px rgba(0,0,0,.22)
+}
+.bag-drawer.open{transform:translateX(0)!important}
+.bag-drawer .drawer-head{align-items:center;border-bottom:1px solid #393939;padding:0 0 22px}
+.bag-drawer .drawer-head h2{font:500 25px/1.2 var(--mea-sans,"Manrope",Arial,sans-serif)!important;letter-spacing:-.04em;color:#fff;margin:0}
+.bag-drawer .drawer-head h2 span{font:400 11px var(--mea-sans,"Manrope",Arial,sans-serif);color:#aaa}
+.bag-drawer .close-drawer{color:#fff!important;font:300 28px/1 Arial!important;padding:0 0 4px}
+.bag-drawer .bag-items{padding:17px 0;overflow:auto;flex:1}
+.bag-drawer .bag-line{
+ display:grid;grid-template-columns: minmax(95px,34%) minmax(0,1fr);gap:18px;
+ position:relative;padding:12px 0 18px;border-bottom:1px solid #333;color:#fff
+}
+.bag-drawer .bag-line>img{width:100%;height:172px;object-fit:cover;background:#242424}
+.bag-drawer .bag-line>div{min-width:0;padding:1px 0 22px}
+.bag-drawer .bag-line h4{font:500 15px/1.3 var(--mea-sans,"Manrope",Arial,sans-serif);color:#fff;margin:0 0 8px}
+.bag-drawer .bag-line p{font:400 10px/1.6 var(--mea-sans,"Manrope",Arial,sans-serif);color:#aaa;margin:0 0 12px}
+.bag-drawer .bag-line>strong{position:absolute;right:0;bottom:18px;color:#fff;font:500 11px var(--mea-sans,"Manrope",Arial,sans-serif)}
+.bag-drawer .bag-line button{color:#ddd!important;font:400 10px var(--mea-sans,"Manrope",Arial,sans-serif);letter-spacing:0;text-decoration:underline;text-underline-offset:3px}
+.bag-drawer .bag-line .bag-quantity{display:flex;align-items:center;gap:12px;margin:10px 0}
+.bag-drawer .bag-line .bag-quantity button{width:22px;height:22px;border:1px solid #555;text-decoration:none}
+.bag-drawer .bag-line .bag-quantity span{font-size:11px;color:#fff}
+.bag-drawer .bag-summary{border-top:1px solid #444;padding-top:18px;color:#fff}
+.bag-drawer .bag-summary>div{font:400 12px var(--mea-sans,"Manrope",Arial,sans-serif);color:#fff}
+.bag-drawer .bag-summary>div strong{font-weight:600;color:#fff}
+.bag-drawer .bag-summary small{font:400 10px/1.6 var(--mea-sans,"Manrope",Arial,sans-serif);color:#999;margin:10px 0 16px}
+.bag-drawer .bag-summary .checkout-btn{
+ background:#fff!important;color:#050505!important;border:1px solid #fff!important;
+ min-height:50px;padding:15px 18px;font:500 11px var(--mea-sans,"Manrope",Arial,sans-serif);
+ letter-spacing:.015em;text-transform:none
+}
+.bag-drawer .bag-summary .checkout-btn:hover{background:#ddd!important}
+.bag-drawer .bag-checkout-link{
+ display:block;margin:22px auto 2px;text-align:center;color:#fff!important;
+ font:400 12px var(--mea-sans,"Manrope",Arial,sans-serif;text-decoration:underline;text-underline-offset:3px
+}
+.bag-drawer .empty-bag{font:400 14px var(--mea-sans,"Manrope",Arial,sans-serif);color:#aaa}
+@media(max-width:600px){
+ .bag-drawer{width:min(460px,100vw)!important;padding:25px 22px 20px!important}
+ .bag-drawer .bag-line{grid-template-columns: minmax(105px,36%) minmax(0,1fr);gap:15px}
+ .bag-drawer .bag-line>img{height:170px}
+}
