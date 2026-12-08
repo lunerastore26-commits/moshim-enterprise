@@ -801,3 +801,48 @@ body.product-detail-page-body .site-header.mea-header.is-scrolled{
   top:27px!important;
   transform:translateY(-27px);
 }
+
+
+/* Product detail navbar: use the exact collection-page scroll transition (top: 27px to 0). */
+body.product-detail-page-body.mea-editorial .site-header.mea-header{
+  position:fixed!important;
+  top:27px!important;
+  transform:none!important;
+  background:transparent!important;
+  color:#fff!important;
+  border-bottom:1px solid #ffffff40!important;
+  backdrop-filter:none!important;
+  transition:background .35s ease,color .35s ease,top .35s ease,border-color .35s ease,backdrop-filter .35s ease!important;
+}
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .desktop-nav,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .desktop-nav a,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .header-text-link,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .icon-btn,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .menu-toggle,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .currency-select,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-wordmark,
+body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .icon-btn span{
+  color:#fff!important;
+}
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled{
+  top:0!important;
+  transform:none!important;
+  background:#fffffff2!important;
+  color:#000!important;
+  border-bottom:1px solid #00000012!important;
+  backdrop-filter:blur(12px)!important;
+}
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .desktop-nav,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .desktop-nav a,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .header-text-link,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .icon-btn,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .menu-toggle,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .currency-select,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .icon-btn span,
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .mea-wordmark{
+  color:#000!important;
+}
+@media(max-width:700px){
+  body.product-detail-page-body.mea-editorial .site-header.mea-header{top:27px!important}
+  body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled{top:0!important}
+}
