@@ -788,3 +788,16 @@ body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"] a{
   color:#111!important;
 }
 body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"] a:after{background:#111!important}
+
+
+/* Product detail page: explicit slide-to-top motion on scroll, matching collection navigation. */
+body.product-detail-page-body .site-header.mea-header{
+  top:27px!important;
+  transform:translateY(0);
+  transition:transform .35s ease,background .35s ease,color .35s ease,border-color .35s ease,backdrop-filter .35s ease!important;
+  will-change:transform;
+}
+body.product-detail-page-body .site-header.mea-header.is-scrolled{
+  top:27px!important;
+  transform:translateY(-27px);
+}
