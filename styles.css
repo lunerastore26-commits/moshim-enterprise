@@ -656,34 +656,7 @@ body.mea-editorial{font-family:var(--mea-sans);font-synthesis:none;-webkit-font-
 @media(max-width:700px){.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.detail-colour-option{padding:8px}}
 
 
-/* Product detail: solid dark header at page top, homepage white header after scroll */
-body.product-detail-page-body .site-header.mea-header{
-  top:27px;background:#080808!important;color:#fff!important;
-  border-bottom:1px solid #ffffff30!important;backdrop-filter:none!important;
-  transition:background .35s ease,color .35s ease,top .35s ease,border-color .35s ease;
-}
-body.product-detail-page-body .site-header.mea-header .desktop-nav,
-body.product-detail-page-body .site-header.mea-header .desktop-nav a,
-body.product-detail-page-body .site-header.mea-header .header-text-link,
-body.product-detail-page-body .site-header.mea-header .icon-btn,
-body.product-detail-page-body .site-header.mea-header .menu-toggle,
-body.product-detail-page-body .site-header.mea-header .currency-select,
-body.product-detail-page-body .site-header.mea-header .mea-wordmark,
-body.product-detail-page-body .site-header.mea-header .icon-btn span{color:#fff!important}
-body.product-detail-page-body .site-header.mea-header.is-scrolled{
-  top:0;background:#fffffff2!important;color:#000!important;
-  border-bottom:1px solid #00000012!important;backdrop-filter:blur(12px)!important;
-}
-body.product-detail-page-body .site-header.mea-header.is-scrolled .desktop-nav,
-body.product-detail-page-body .site-header.mea-header.is-scrolled .desktop-nav a,
-body.product-detail-page-body .site-header.mea-header.is-scrolled .header-text-link,
-body.product-detail-page-body .site-header.mea-header.is-scrolled .icon-btn,
-body.product-detail-page-body .site-header.mea-header.is-scrolled .menu-toggle,
-body.product-detail-page-body .site-header.mea-header.is-scrolled .currency-select,
-body.product-detail-page-body .site-header.mea-header.is-scrolled .mea-wordmark,
-body.product-detail-page-body .site-header.mea-header.is-scrolled .icon-btn span{color:#000!important}
-
-/* Equal, larger product-photo frames across every product detail gallery */
+/* Product detail gallery sizing — retained without changing the site design. */
 body.product-detail-page-body .detail-gallery{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;
 }
@@ -701,23 +674,25 @@ body.product-detail-page-body .detail-gallery .detail-photo img{
   body.product-detail-page-body .detail-gallery .detail-photo:first-child{aspect-ratio:4/5}
 }
 
-
-/* Final navigation correction: product page uses the same header states as home */
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled),
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-wordmark{
-  background:#080808!important;color:#fff!important;border-color:#ffffff40!important;
+/* Product detail header: same scroll states and motion as collection page. */
+body.product-detail-page-body.mea-editorial .site-header.mea-header{
+  position:fixed;top:27px;left:0;right:0;
+  background:transparent;color:#fff;border-bottom:1px solid #ffffff40;
+  backdrop-filter:none;
+  transition:background .35s ease,color .35s ease,top .35s ease,border-color .35s ease,backdrop-filter .35s ease;
+  z-index:35;
 }
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .desktop-nav,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .desktop-nav a,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .header-text-link,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .icon-btn,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .menu-toggle,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .currency-select,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .icon-btn span{
-  color:#fff!important;
-}
+body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav,
+body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav a,
+body.product-detail-page-body.mea-editorial .site-header.mea-header .header-text-link,
+body.product-detail-page-body.mea-editorial .site-header.mea-header .icon-btn,
+body.product-detail-page-body.mea-editorial .site-header.mea-header .menu-toggle,
+body.product-detail-page-body.mea-editorial .site-header.mea-header .currency-select,
+body.product-detail-page-body.mea-editorial .site-header.mea-header .mea-wordmark,
+body.product-detail-page-body.mea-editorial .site-header.mea-header .icon-btn span{color:#fff}
 body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled{
-  background:#fffffff2!important;color:#000!important;border-color:#00000012!important;
+  top:0;background:#fffffff2;color:#000;border-bottom:1px solid #00000012;
+  backdrop-filter:blur(12px);
 }
 body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .desktop-nav,
 body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .desktop-nav a,
@@ -726,123 +701,8 @@ body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled 
 body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .menu-toggle,
 body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .currency-select,
 body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .mea-wordmark,
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .icon-btn span{
-  color:#000!important;
-}
+body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .icon-btn span{color:#000}
 @media(max-width:700px){
- body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav[data-open="yes"]{
-  background:#fff!important;border-top:1px solid #eee!important;
- }
- body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav[data-open="yes"],
- body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav[data-open="yes"] a{
-  color:#111!important;
- }
- body.product-detail-page-body.mea-editorial .site-header.mea-header .desktop-nav[data-open="yes"] a:after{background:#111!important}
-}
-
-
-/* Product detail navigation: preserve contrast and mirror the collection page's smooth scroll motion. */
-body.product-detail-page-body .site-header.mea-header{
-  top:27px!important;
-  background:transparent!important;
-  color:#000!important;
-  border-bottom:1px solid #ffffff40!important;
-  backdrop-filter:none!important;
-  transition:top .35s ease,background .35s ease,color .35s ease,border-color .35s ease,backdrop-filter .35s ease!important;
-  will-change:top,background-color;
-}
-body.product-detail-page-body .mea-header .desktop-nav,
-body.product-detail-page-body .mea-header .desktop-nav a,
-body.product-detail-page-body .mea-header .header-text-link,
-body.product-detail-page-body .mea-header .icon-btn,
-body.product-detail-page-body .mea-header .menu-toggle,
-body.product-detail-page-body .mea-header .currency-select,
-body.product-detail-page-body .mea-header .mea-wordmark{
-  color:#000!important;
-  transition:color .35s ease!important;
-}
-body.product-detail-page-body .site-header.mea-header.is-scrolled{
-  top:0!important;
-  background:#fffffff2!important;
-  color:#000!important;
-  border-bottom:1px solid #00000012!important;
-  backdrop-filter:blur(12px)!important;
-}
-body.product-detail-page-body .mea-header.is-scrolled .desktop-nav,
-body.product-detail-page-body .mea-header.is-scrolled .desktop-nav a,
-body.product-detail-page-body .mea-header.is-scrolled .header-text-link,
-body.product-detail-page-body .mea-header.is-scrolled .icon-btn,
-body.product-detail-page-body .mea-header.is-scrolled .menu-toggle,
-body.product-detail-page-body .mea-header.is-scrolled .currency-select,
-body.product-detail-page-body .mea-header.is-scrolled .icon-btn span,
-body.product-detail-page-body .mea-header.is-scrolled .mea-wordmark{
-  color:#000!important;
-}
-body.product-detail-page-body .mea-header .icon-btn span{color:#fff!important}
-body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"]{
-  background:#fff!important;
-  box-shadow:0 14px 25px #0002;
-}
-body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"],
-body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"] a{
-  color:#111!important;
-}
-body.product-detail-page-body .mea-header .desktop-nav[data-open="yes"] a:after{background:#111!important}
-
-
-/* Product detail page: explicit slide-to-top motion on scroll, matching collection navigation. */
-body.product-detail-page-body .site-header.mea-header{
-  top:27px!important;
-  transform:translateY(0);
-  transition:transform .35s ease,background .35s ease,color .35s ease,border-color .35s ease,backdrop-filter .35s ease!important;
-  will-change:transform;
-}
-body.product-detail-page-body .site-header.mea-header.is-scrolled{
-  top:27px!important;
-  transform:translateY(-27px);
-}
-
-
-/* Product detail navbar: use the exact collection-page scroll transition (top: 27px to 0). */
-body.product-detail-page-body.mea-editorial .site-header.mea-header{
-  position:fixed!important;
-  top:27px!important;
-  transform:none!important;
-  background:transparent!important;
-  color:#fff!important;
-  border-bottom:1px solid #ffffff40!important;
-  backdrop-filter:none!important;
-  transition:background .35s ease,color .35s ease,top .35s ease,border-color .35s ease,backdrop-filter .35s ease!important;
-}
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .desktop-nav,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .desktop-nav a,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .header-text-link,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .icon-btn,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .menu-toggle,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .currency-select,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .mea-wordmark,
-body.product-detail-page-body.mea-editorial .site-header.mea-header:not(.is-scrolled) .icon-btn span{
-  color:#fff!important;
-}
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled{
-  top:0!important;
-  transform:none!important;
-  background:#fffffff2!important;
-  color:#000!important;
-  border-bottom:1px solid #00000012!important;
-  backdrop-filter:blur(12px)!important;
-}
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .desktop-nav,
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .desktop-nav a,
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .header-text-link,
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .icon-btn,
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .menu-toggle,
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .currency-select,
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .icon-btn span,
-body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled .mea-wordmark{
-  color:#000!important;
-}
-@media(max-width:700px){
-  body.product-detail-page-body.mea-editorial .site-header.mea-header{top:27px!important}
-  body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled{top:0!important}
+  body.product-detail-page-body.mea-editorial .site-header.mea-header{top:27px}
+  body.product-detail-page-body.mea-editorial .site-header.mea-header.is-scrolled{top:0}
 }
