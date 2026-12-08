@@ -967,3 +967,38 @@ body.product-detail-page-body .detail-description{font-size:11px;line-height:1.7
  body.product-detail-page-body .product-detail-layout{grid-template-columns:1fr;gap:12px}
  body.product-detail-page-body .detail-information{max-width:none;padding:16px 18px 24px}
 }
+
+
+/* CK-inspired product detail typography and proportions */
+body.product-detail-page-body .product-detail-page{padding:102px 5vw 64px;background:#fff;color:#111}
+body.product-detail-page-body .product-detail-section{max-width:1260px}
+body.product-detail-page-body .detail-breadcrumb{font:400 9px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.02em;color:#777;margin-bottom:18px}
+body.product-detail-page-body .product-detail-layout{grid-template-columns:minmax(0,1.18fr) minmax(290px,.72fr);gap:clamp(28px,3.2vw,48px)}
+body.product-detail-page-body .detail-gallery{gap:4px;align-items:start}
+body.product-detail-page-body .detail-gallery .detail-photo,
+body.product-detail-page-body .detail-gallery .detail-photo:first-child{aspect-ratio:4/5;background:#f4f4f2}
+body.product-detail-page-body .detail-information{max-width:390px;padding:8px 0 22px;top:100px}
+body.product-detail-page-body .detail-information .detail-category{font:400 10px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.04em;color:#777;margin:0 0 10px}
+body.product-detail-page-body .detail-information h1{font:500 23px/1.2 Arial,Helvetica,sans-serif;letter-spacing:-.025em;color:#111;margin:0 0 9px}
+body.product-detail-page-body .detail-price{font:400 13px/1.5 Arial,Helvetica,sans-serif;color:#111;margin:0 0 14px}
+body.product-detail-page-body .detail-description{font:400 11px/1.65 Arial,Helvetica,sans-serif;color:#555;margin:12px 0 18px;max-width:360px}
+body.product-detail-page-body .detail-information .detail-option-heading label,
+body.product-detail-page-body .detail-information .detail-quantity>label{font:500 10px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.04em;color:#222}
+body.product-detail-page-body .detail-option-heading span{font:400 10px Arial,Helvetica,sans-serif}
+body.product-detail-page-body .detail-colours{margin:17px 0 22px}
+body.product-detail-page-body .detail-size-block{margin-bottom:18px}
+body.product-detail-page-body .detail-size-option{width:62px;height:40px;font:400 11px Arial,Helvetica,sans-serif}
+body.product-detail-page-body .detail-quantity{margin:15px 0}
+body.product-detail-page-body .quantity-control{height:36px;width:108px}
+body.product-detail-page-body .quantity-control button{height:34px;width:32px}
+body.product-detail-page-body .detail-actions{gap:7px}
+body.product-detail-page-body .detail-actions .checkout-btn{min-height:46px;font:500 10px Arial,Helvetica,sans-serif;letter-spacing:.08em}
+body.product-detail-page-body .detail-note{font:400 9px/1.6 Arial,Helvetica,sans-serif;margin:13px 0}
+body.product-detail-page-body .detail-back{font:400 9px Arial,Helvetica,sans-serif}
+@media(max-width:850px){
+ body.product-detail-page-body .product-detail-page{padding:100px 0 48px}
+ body.product-detail-page-body .product-detail-layout{grid-template-columns:1fr;gap:10px}
+ body.product-detail-page-body .detail-information{max-width:none;padding:16px 18px 22px}
+ body.product-detail-page-body .detail-information h1{font-size:22px}
+ body.product-detail-page-body .detail-description{font-size:11px}
+}
