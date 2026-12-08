@@ -898,3 +898,21 @@ body.product-detail-page-body .detail-lightbox-count{
  .bag-drawer .bag-line{grid-template-columns: minmax(105px,36%) minmax(0,1fr);gap:15px}
  .bag-drawer .bag-line>img{height:170px}
 }
+
+
+/* Product colour choices: simple, clean colour-only circles */
+body.product-detail-page-body .detail-colour-options{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+body.product-detail-page-body .detail-colour-option{
+ display:grid;place-items:center;min-width:0;width:34px;height:34px;padding:3px;
+ border:1px solid transparent;border-radius:50%;background:transparent;cursor:pointer;
+ transition:border-color .18s,transform .18s
+}
+body.product-detail-page-body .detail-colour-option:hover{transform:scale(1.06)}
+body.product-detail-page-body .detail-colour-option.active{border-color:#111}
+body.product-detail-page-body .detail-colour-option .colour-dot{
+ display:block;width:24px;height:24px;border-radius:50%;
+ background:var(--swatch,#ddd);border:1px solid rgba(0,0,0,.18);box-shadow:none
+}
+body.product-detail-page-body .detail-colour-option.active .colour-dot{
+ border:1px solid rgba(0,0,0,.2);box-shadow:none
+}
