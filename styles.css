@@ -890,7 +890,7 @@ body.product-detail-page-body .detail-lightbox-count{
 .bag-drawer .bag-summary .checkout-btn:hover{background:#ddd!important}
 .bag-drawer .bag-checkout-link{
  display:block;margin:22px auto 2px;text-align:center;color:#fff!important;
- font:400 12px var(--mea-sans,"Manrope",Arial,sans-serif;text-decoration:underline;text-underline-offset:3px
+ font:400 12px var(--mea-sans,"Manrope",Arial,sans-serif);text-decoration:underline;text-underline-offset:3px
 }
 .bag-drawer .empty-bag{font:400 14px var(--mea-sans,"Manrope",Arial,sans-serif);color:#aaa}
 @media(max-width:600px){
