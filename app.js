@@ -122,8 +122,7 @@ function renderProductDetail(){
  const colors=Array.isArray(p.colors)&&p.colors.length?p.colors:[p.color].filter(Boolean);
  activeDetailColor=colors[0]||"";
  const colorImages=p.colorImages&&typeof p.colorImages==="object"?p.colorImages:{};
- const sharedPhotos=(Array.isArray(p.images)?p.images:[]).slice(colors.length);
- const photosForColor=c=>[...new Set([colorImages[c],...sharedPhotos,...(!colorImages[c]?[p.image]:[])].filter(Boolean))].slice(0,10);
+ const photosForColor=c=>[...new Set([colorImages[c],...(Array.isArray(p.images)?p.images:[]),p.image].filter(Boolean))].slice(0,20);
  const photos=photosForColor(activeDetailColor);
  const sizes=Array.isArray(p.sizes)?p.sizes:[];
  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -137,11 +136,30 @@ function renderProductDetail(){
  document.title=p.name+" — MEA";
  const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=p.description||p.name+" from MEA";
  const gallery=$("#product-detail .detail-gallery");
+ const lightbox=$("#detail-lightbox"),lightboxImage=lightbox?.querySelector(".detail-lightbox-image");
+ let lightboxIndex=0;
+ const openLightbox=index=>{
+  const current=gallery?.querySelectorAll(".detail-photo img")||[];
+  if(!current.length||!lightbox||!lightboxImage)return;
+  lightboxIndex=Math.max(0,Math.min(index,current.length-1));
+  lightboxImage.src=current[lightboxIndex].src;
+  lightboxImage.alt=current[lightboxIndex].alt;
+  const count=lightbox.querySelector(".detail-lightbox-count");if(count)count.textContent=(lightboxIndex+1)+" / "+current.length;
+  lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");document.body.classList.add("mea-lightbox-open");
+ };
+ const closeLightbox=()=>{if(!lightbox)return;lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");document.body.classList.remove("mea-lightbox-open")};
+ const moveLightbox=step=>{const current=gallery?.querySelectorAll(".detail-photo img")||[];if(!current.length)return;openLightbox((lightboxIndex+step+current.length)%current.length)};
+ gallery?.addEventListener("click",e=>{const img=e.target.closest(".detail-photo img");if(img)openLightbox([...gallery.querySelectorAll(".detail-photo img")].indexOf(img))});
+ lightbox?.querySelector(".detail-lightbox-close")?.addEventListener("click",closeLightbox);
+ lightbox?.querySelector(".detail-lightbox-prev")?.addEventListener("click",()=>moveLightbox(-1));
+ lightbox?.querySelector(".detail-lightbox-next")?.addEventListener("click",()=>moveLightbox(1));
+ lightbox?.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});
+ document.addEventListener("keydown",e=>{if(!lightbox?.classList.contains("open"))return;if(e.key==="Escape")closeLightbox();if(e.key==="ArrowLeft")moveLightbox(-1);if(e.key==="ArrowRight")moveLightbox(1)});
  const chooseColour=c=>{
   activeDetailColor=c;
   const label=$("#detail-colour-label");if(label)label.textContent=c;
   $("#product-detail [data-detail-colour]").forEach(b=>{const on=b.dataset.detailColour===c;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
-  if(gallery)gallery.innerHTML=galleryMarkup(photosForColor(c),c);
+  if(gallery){gallery.innerHTML=galleryMarkup(photosForColor(c),c);lightboxIndex=0;}
  };
  $("#product-detail [data-detail-colour]").forEach(b=>b.addEventListener("click",()=>chooseColour(b.dataset.detailColour)));
  const sizeSelect=$("#detail-size");
