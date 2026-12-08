@@ -814,3 +814,35 @@ body.product-detail-page-body .detail-back{margin-top:20px;color:#333;border-col
  body.product-detail-page-body .detail-gallery .detail-photo:first-child{aspect-ratio:4/5}
  body.product-detail-page-body .detail-information{padding-left:18px;padding-right:18px}
 }
+
+
+/* Product gallery image zoom */
+body.product-detail-page-body .detail-gallery .detail-photo{cursor:zoom-in}
+body.product-detail-page-body .detail-lightbox{
+ position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;
+ padding:5vh 7vw;background:rgba(0,0,0,.94)
+}
+body.product-detail-page-body .detail-lightbox.open{display:flex}
+body.product-detail-page-body.mea-lightbox-open{overflow:hidden}
+body.product-detail-page-body .detail-lightbox-image{
+ display:block;max-width:min(88vw,1100px);max-height:88vh;width:auto;height:auto;object-fit:contain;
+ box-shadow:0 12px 50px rgba(0,0,0,.35)
+}
+body.product-detail-page-body .detail-lightbox button{
+ position:absolute;display:grid;place-items:center;border:0;background:rgba(255,255,255,.12);
+ color:#fff;width:44px;height:44px;border-radius:50%;font:300 30px/1 Arial;cursor:pointer
+}
+body.product-detail-page-body .detail-lightbox-close{top:22px;right:24px}
+body.product-detail-page-body .detail-lightbox-prev{left:22px;top:50%;transform:translateY(-50%)}
+body.product-detail-page-body .detail-lightbox-next{right:22px;top:50%;transform:translateY(-50%)}
+body.product-detail-page-body .detail-lightbox-count{
+ position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;
+ font:400 11px var(--mea-sans,"Manrope",Arial,sans-serif);letter-spacing:.08em
+}
+@media(max-width:600px){
+ body.product-detail-page-body .detail-lightbox{padding:45px 12px}
+ body.product-detail-page-body .detail-lightbox-image{max-width:96vw;max-height:82vh}
+ body.product-detail-page-body .detail-lightbox-prev{left:8px}
+ body.product-detail-page-body .detail-lightbox-next{right:8px}
+ body.product-detail-page-body .detail-lightbox button{width:36px;height:36px;font-size:25px}
+}
